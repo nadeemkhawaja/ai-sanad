@@ -1,146 +1,116 @@
-# ArgueMind — AI Telemetry Specification
+# AI-Sanad — AI Telemetry Specification
 
 ## Overview
 
-ArgueMind captures AI telemetry at every layer of the reasoning pipeline. This satisfies **Requirement 4** (telemetry at every layer) and feeds into **Requirement 5** (one optimization based on telemetry).
+AI-Sanad measures every model call in the reasoning pipeline. This satisfies **Requirement 4**
+(telemetry at every layer) and feeds **Requirement 5** (optimization based on telemetry). The numbers
+are shown to readers, not hidden behind a debug switch.
+
+The code: `updateTele` and `drawLayer` in `src/main.js` measure and display, `insights` and `totals` in
+`src/record.js` interpret.
 
 ---
 
-## Metrics Captured Per Layer
+## Metrics Per Layer
 
-| Metric | Type | Description | Where Displayed |
-|--------|------|-------------|-----------------|
-| `input_tokens` | Integer | Tokens sent to Claude API | Layer card footer |
-| `output_tokens` | Integer | Tokens received from Claude | Layer card footer |
-| `latency_s` | Float | API call duration in seconds | Layer card footer |
-| `efficiency` | Float | `output_tokens ÷ input_tokens` | Layer card footer (red if <0.6) |
+| Metric | Description | Where |
+|--------|-------------|-------|
+| Input tokens | What the model read, as reported by its provider | Card footer |
+| Output tokens | What the model wrote, including any hidden reasoning | Card footer |
+| Seconds | From sending the request to having the answer | Card heading |
+| Efficiency | Output ÷ input. Red below 0.6 | Card heading and footer |
+| Model group, provider, exact model | Who answered | Card heading |
+| Sources | The works the layer drew on, and how many passages it was given | Card heading |
 
-**Example Layer 2 footer display:**
+A finished layer looks like this:
+
 ```
-↑ 1,842 in  ↓ 1,134 out  eff 0.62
+2   LAYER 2 — ARGUMENT BUILDER                                    PRINTED
+    C — Complication · SCIPAB Framework
+    Three evidence-backed arguments in your defence
+    By AI Scholar · Al-Tabari & Al-Kashshaf · 8 passages supplied · 4.2s ·
+    Primary (LOCAL) · google/gemma-4-26B-A4B-it · eff: 0.24
+    ──────────────────────────────────────────────────────────────
+    [the arguments]
+    ──────────────────────────────────────────────────────────────
+    ↑ 1842 in   ↓ 451 out   eff 0.24   [Copy]
 ```
+
+A dash means that the provider did not report a number.
 
 ---
 
-## Aggregate Telemetry Bar
+## The Telemetry Bar
 
-The 5-cell bar above the pipeline shows running totals:
+Five running totals above the pipeline. They cover every call of the run, including the fallacy scan,
+the Socratic questions, the score card and the coach.
 
-| Cell | Label | Value |
-|------|-------|-------|
-| 1 | ↑ Input | Sum of all input_tokens |
-| 2 | ↓ Output | Sum of all output_tokens |
-| 3 | ⚡ Total | input + output |
-| 4 | ⏱ Time | Wall clock from Run click |
-| 5 | ⚖ Efficiency | total_output ÷ total_input |
+| Cell | Value |
+|------|-------|
+| ↑ Input | All input tokens |
+| ↓ Output | All output tokens |
+| ⚡ Total | Input + output |
+| ⏱ Time | Seconds since Run, without the time spent waiting for the reader's Socratic answers |
+| ⚖ Efficiency | Output ÷ input |
 
 ---
 
 ## Requirement 5 — Telemetry-Driven Optimization
 
-After every pipeline run, ArgueMind runs `runTelemetryOptimization()`.
+After every run, `insights()` checks what was measured and prints what it found, with the layer
+concerned and a remedy that exists in the app.
 
-This function inspects the telemetry and fires one of four named recommendations:
+| Finding | Fires when | Suggests |
+|---------|------------|----------|
+| ■ Stopped after N of 5 layers | The reader pressed Stop | Run again from the first layer |
+| ⚠ N of 5 layers did not answer | A layer failed or was skipped | Run again, or choose another model in Settings |
+| ✂ Cut off at the length limit | A model hit its token limit | A shallower depth, or a model that thinks less before it answers |
+| ⚖ One model answered for two groups | The same model wrote, for example, Layers 2 and 3 | Another free-tier key, or different models in Settings |
+| ⏱ Slow run | More than 60 seconds in total | A shallower depth or a faster model, naming the slowest layer and its model |
+| 📊 Layer N read N tokens | One layer read more than 6,000 tokens | A shallower depth. Some free tiers stop at 8,000 tokens a minute |
+| ↔ N tokens written for every 100 read | Efficiency below 0.6 over the whole run | The next deeper Argument Depth |
+| ✓ Healthy run | No ⚠ ✂ ⚖ ⏱ finding, and not stopped | Nothing |
 
-### Rule 1 — Low Output Density
-```
-Trigger: efficiency < 0.6
-Label:   "Low output density detected (eff: X.XX)"
-Action:  "Optimization applied: switching to Deep Dive depth will increase 
-          argument density. Try Argument Depth 300–350 words."
-Layer:   All layers
-```
-
-### Rule 2 — High Input Token Cost
-```
-Trigger: total_input_tokens > 8,000
-Label:   "High input token cost (N tokens)"
-Action:  "Optimization applied: context chaining is working but growing large. 
-          Consider Concise depth to reduce cost by ~35%."
-Layer:   L3 → L5 (where chained context is largest)
-```
-
-### Rule 3 — High Latency
-```
-Trigger: elapsed_seconds > 60
-Label:   "High latency detected (Ns total)"
-Action:  "Optimization applied: Concise depth (150–200 words) will reduce 
-          latency by approximately 40% with minimal quality loss."
-Layer:   All layers
-```
-
-### Rule 4 — Healthy Pipeline
-```
-Trigger: efficiency >= 0.8 AND total_output > 2,000
-Label:   "Strong output density confirmed (eff: X.XX)"
-Action:  "Pipeline is performing optimally. No optimization required."
-Layer:   All layers
-```
+The last line gives the totals and the pace, in layers per minute.
 
 ---
 
-## Efficiency Ratio Explained
+## Reading the Efficiency Ratio
 
-The efficiency ratio (`output_tokens ÷ input_tokens`) is ArgueMind's primary pipeline health metric.
+Efficiency is low by design here, and lowest in the last layers: each one re-reads the evidence and the
+layers before it, while the length of its answer stays the same. At the default depth of 20-50 words,
+0.05 to 0.3 is normal. Depth changes it most:
 
-| Ratio | Interpretation |
-|-------|----------------|
-| > 0.8 | Excellent — high output relative to context sent |
-| 0.6 – 0.8 | Good — normal range for chained reasoning |
-| 0.4 – 0.6 | Low — model being too concise, depth increase recommended |
-| < 0.4 | Very low — something may be wrong, check prompt or topic |
+| Argument depth | Words per layer |
+|----------------|-----------------|
+| Compact | 10-20 |
+| Brief (default) | 20-50 |
+| Standard | 120-180 |
+| Deep | 220-280 |
 
-As the pipeline progresses from L1 to L5, the input grows (because prior layers are injected as context) while output size stays roughly constant. This naturally pushes efficiency down in later layers. The telemetry system accounts for this by evaluating the **global** efficiency across all layers, not just per-layer.
-
----
-
-## Telemetry in the Layer Cards
-
-Each completed layer article card displays:
-
-```
-Layer 2 — Argument Builder                            PRINTED
-C — Complication · SCIPAB Framework
-Three evidence-backed arguments in your defence
-By Loffi · ESPN · 4.2s · eff: 0.68
-────────────────────────────────────────────────────
-[article body text — 2 newspaper columns]
-────────────────────────────────────────────────────
-↑ 1842 in   ↓ 1251 out   eff 0.68   [Copy]  [Read Aloud]
-```
-
-The efficiency ratio turns **red** if it falls below 0.6, giving the user an immediate visual signal that a layer underperformed.
+Compare runs of the same depth. A sudden drop in one layer usually means a very short or cut-off answer.
 
 ---
 
-## Telemetry Data Flow
+## Data Flow
 
 ```
-API call starts
-     │
-     ├── Record t0 = Date.now()
+runLayer() ─ starts the clock
      │
      ▼
-Claude API call (/.netlify/functions/claude)
-     │
-     ├── Returns: { content[0].text, usage.input_tokens, usage.output_tokens }
+ask() ─ POST /api/local or /api/free-chat, with the prompt
      │
      ▼
-Capture metrics:
-     ├── text = content[0].text
-     ├── inTok = usage.input_tokens
-     ├── outTok = usage.output_tokens
-     ├── elapsed = (Date.now() - t0) / 1000
-     ├── efficiency = outTok / inTok
-     │
-     ├── S.totalIn += inTok
-     └── S.totalOut += outTok
+The server asks the model, or the next free-tier provider if one fails or takes over 10 s
      │
      ▼
-Display in layer card footer + update aggregate bar
+{ text, model, provider, usage: { prompt_tokens, completion_tokens }, finish_reason }
+     │
+     ├── on the layer:  text, model, in, out, cutShort, seconds
+     └── on the run:    tokensIn, tokensOut, seconds → telemetry bar
      │
      ▼
-After final layer → runTelemetryOptimization()
-     ├── Check efficiency, tokens, latency
-     └── Render named optimization recommendation
+After the last layer → insights(record) → "Telemetry Insights & Optimization"
+     │
+     └── the record goes to the archive and the exports, telemetry included
 ```

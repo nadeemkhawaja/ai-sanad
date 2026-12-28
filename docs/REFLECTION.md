@@ -1,5 +1,9 @@
 # ArgueMind — Design Reflection
 
+> **A look back at the first version.** ArgueMind became AI-Sanad and Loffi became AI Scholar. The
+> models, hosting, thresholds and file layout described here have changed since. For how the app works
+> today, see the [README](../README.md), [SCIPAB.md](SCIPAB.md) and [TELEMETRY.md](TELEMETRY.md).
+
 ## Project Summary
 
 ArgueMind is a multi-layer AI reasoning system built around the SCIPAB framework, designed to help professionals and executives sharpen their thinking and argumentation skills.

@@ -10,7 +10,9 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: `http://${backendIp}:${backendPort}`,
-        changeOrigin: true,
+        // Keep the browser's Host header: the server compares it with Origin
+        // to turn away requests from other sites.
+        changeOrigin: false,
       },
     },
   },

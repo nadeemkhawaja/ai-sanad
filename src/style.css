@@ -66,9 +66,8 @@
 }
 
 /* On ink-filled surfaces the red ring disappears; switch to paper. */
-:where(.press-btn, .custom-btn, .url-use, .match-run-btn, .sb-submit,
-       .config-header *, .topic-card.selected, .cat-btn.active,
-       .tone-pill.sel, .vmode-btn.sel, .src-btn.sel,
+:where(.press-btn, .custom-btn, .match-run-btn, .sb-submit, .settings-close,
+       .topic-card.selected, .cat-btn.active, .tone-pill.sel,
        .live-ctrl-btn.primary):focus-visible {
   outline-color: var(--focus-on-ink);
   outline-offset: -4px;
@@ -117,7 +116,10 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 200px; /* clear of the sticky masthead */
+}
 
 body {
   background: var(--paper);
@@ -237,6 +239,17 @@ body {
   color: inherit;
   display: block;
   width: 100%;
+}
+
+/* These are spans inside a <button>, so they need to lay out as blocks. */
+.paper-name, .paper-tagline { display: block; }
+
+.masthead-models {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: center;
+  color: var(--ink3);
 }
 
 .masthead-logo {
@@ -400,41 +413,6 @@ h1.headline em {
   margin-top: 6px;
 }
 
-/* Stats as newspaper "infographic" boxes */
-.stat-row {
-  display: flex;
-  gap: 0;
-  border: 1px solid var(--rule-heavy);
-  margin-bottom: 1rem;
-}
-
-.stat-box {
-  flex: 1;
-  padding: 8px 12px;
-  border-right: 1px solid var(--rule-heavy);
-  text-align: center;
-}
-
-.stat-box:last-child { border-right: none; }
-
-.stat-num {
-  font-family: var(--cond);
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--ink);
-}
-
-.stat-label {
-  font-family: var(--cond);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink3);
-  margin-top: 2px;
-}
-
 /* ============================================================
    CATEGORY STRIP — two-level topic selector
    Level 1: category pills (Sports, News, AI…)
@@ -506,6 +484,13 @@ h1.headline em {
 /* ============================================================
    SUB-CATEGORY PILLS — level 2 selector
    ============================================================ */
+.sub-strip {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule-heavy);
+}
+
 .sub-btn {
   background: none;
   border: none;
@@ -530,41 +515,6 @@ h1.headline em {
 
 
 /* ============================================================
-   SECTION TABS (kept for backward compat, now unused in topic picker)
-   ============================================================ */
-.section-tabs {
-  display: flex;
-  gap: 0;
-  border-bottom: 2px solid var(--ink);
-  margin-bottom: 1.5rem;
-  overflow-x: auto;
-}
-
-.section-tab {
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
-  padding: 8px 16px;
-  font-family: var(--cond);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ink3);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all .15s;
-}
-
-.section-tab:hover { color: var(--ink); }
-.section-tab.active {
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-/* ============================================================
    TOPIC CARDS — newspaper teasers
    ============================================================ */
 .topic-grid {
@@ -577,10 +527,11 @@ h1.headline em {
 }
 
 /* A real <button>, so it is focusable and operable from the keyboard.
-   The reset undoes the UA button styling; the broadsheet cell is unchanged. */
+   The reset undoes the UA button styling. A flex column, because a button
+   centres its content vertically and neighbours would not line up. */
 .topic-card {
-  display: block;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
   text-align: left;
   font: inherit;
   color: inherit;
@@ -588,18 +539,26 @@ h1.headline em {
   border: none;
   border-radius: 0;
   padding: 11px 13px;
-  border-right: 1px solid var(--rule-heavy);
-  border-bottom: 1px solid var(--rule-heavy);
   cursor: pointer;
   transition: background .15s;
   position: relative;
 }
 
-.topic-card:nth-child(3n) { border-right: none; }
-.topic-card:nth-last-child(-n+3) { border-bottom: none; }
+/* Each card rules its right and bottom edge, 1px outside itself and above its
+   neighbours. The grid clips the outer ones, so any number of cards works. */
+.topic-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 -1px -1px 0;
+  border: solid var(--rule-heavy);
+  border-width: 0 1px 1px 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.topic-card:focus-visible { outline-offset: -4px; } /* the grid would clip it */
 .topic-card:hover { background: var(--paper2); }
 .topic-card.selected { background: var(--ink); color: var(--paper); }
-.topic-card.selected .tc-label { color: var(--on-ink-2); }
 .topic-card.selected .tc-sub { color: var(--on-ink-2); }
 
 /* These are spans inside a <button>, so they need to lay out as blocks. */
@@ -611,7 +570,7 @@ h1.headline em {
   font-weight: 800;
   letter-spacing: .15em;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--accent, var(--red));
   margin-bottom: 5px;
 }
 
@@ -686,6 +645,8 @@ h1.headline em {
 }
 
 .custom-btn:hover { background: var(--red); }
+.custom-in:disabled { background: var(--paper2); }
+.custom-btn:disabled { background: var(--ink3); cursor: not-allowed; }
 
 /* ============================================================
    CONFIGURATION — looks like a newspaper form / classified
@@ -716,7 +677,10 @@ h1.headline em {
   gap: 14px;
 }
 
+.cf-wide { grid-column: 1 / -1; }
+
 .cf-label {
+  display: block;
   font-family: var(--cond);
   font-size: 10px;
   font-weight: 800;
@@ -735,16 +699,21 @@ select, .text-input {
   font-family: var(--body);
   font-size: 13px;
   color: var(--ink);
-  outline: none;
   appearance: none;
   -webkit-appearance: none;
+  transition: border-color .15s;
+}
+
+select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230a0a08' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 8px center;
   padding-right: 26px;
   cursor: pointer;
-  transition: border-color .15s;
+  text-overflow: ellipsis;
 }
+
+.text-input { font-family: var(--mono); font-size: 12px; }
 
 select:focus, .text-input:focus { border-color: var(--ink); }
 select option { background: var(--paper); }
@@ -799,8 +768,9 @@ select option { background: var(--paper); }
   display: flex;
   align-items: center;
   gap: 7px;
+  background: none;
+  border: none;
   cursor: pointer;
-  user-select: none;
 }
 
 .toggle-box {
@@ -813,7 +783,8 @@ select option { background: var(--paper); }
   transition: background .12s;
 }
 
-.toggle-box.checked { background: var(--ink); }
+.toggle-item[aria-pressed="true"] .toggle-box { background: var(--ink); }
+.toggle-item[aria-pressed="true"] .toggle-box::before { content: '✓'; }
 
 .toggle-text {
   font-family: var(--cond);
@@ -825,7 +796,28 @@ select option { background: var(--paper); }
 }
 
 /* ============================================================
-   SOURCE + VOICE — collapsible classifieds
+   NOTICE — what the system has to say about itself: notes on a
+   form, a reason for a failure, a missing source. Courier, because
+   it reports; it is never the argument.
+   ============================================================ */
+.notice {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink3);
+}
+
+.empty-note {
+  padding: 2rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--ink4);
+}
+
+/* ============================================================
+   ACCORDION — collapsible classified
    ============================================================ */
 .accordion {
   border: 1px solid var(--rule-heavy);
@@ -881,77 +873,19 @@ select option { background: var(--paper); }
 .acc-body { display: none; padding: 14px; }
 .acc-body.open { display: block; }
 
-.src-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  border: 1px solid var(--rule-heavy);
-  margin-bottom: 10px;
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0;
 }
 
-.src-btn {
-  padding: 9px 10px;
-  border-right: 1px solid var(--rule-heavy);
-  cursor: pointer;
-  background: var(--paper);
-  font-family: var(--body);
-  color: var(--ink);
-  transition: background .15s;
-  text-align: left;
-  border-bottom: none;
-}
+/* A long file name must wrap, not push the page sideways. */
+.upload-row .notice { flex: 1; min-width: 12rem; overflow-wrap: anywhere; }
 
-.src-btn:nth-child(4n) { border-right: none; }
-.src-btn:hover { background: var(--paper2); }
-.src-btn.sel { background: var(--ink); color: var(--paper); }
-.src-btn.sel .src-domain { color: var(--on-ink-2); }
-
-.src-name { font-size: 11px; font-weight: 700; margin-bottom: 1px; }
-.src-domain { font-size: 9px; font-family: var(--mono); color: var(--ink3); }
-
-.url-row { display: flex; gap: 0; margin-bottom: 8px; }
-
-.url-in {
-  flex: 1;
-  border: 1px solid var(--rule-heavy);
-  background: var(--paper);
-  padding: 7px 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink);
-  outline: none;
-}
-.url-in:focus { border-color: var(--ink); }
-
-.url-use {
-  background: var(--ink); border: none;
-  padding: 7px 14px;
-  font-family: var(--cond); font-size: 11px; font-weight: 800;
-  letter-spacing: .08em; text-transform: uppercase;
-  color: var(--paper); cursor: pointer;
-}
-
-.url-use:hover { background: var(--red); }
-
-.voice-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 10px; }
-
-.vcl { font-family: var(--cond); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
-
-.vsl { width: 100%; accent-color: var(--ink); margin-top: 2px; }
-
-.voice-modes { display: flex; gap: 0; border: 1px solid var(--rule-heavy); }
-
-.vmode-btn {
-  flex: 1; padding: 6px 8px;
-  background: var(--paper); border: none; border-right: 1px solid var(--rule-heavy);
-  font-family: var(--cond); font-size: 10px; font-weight: 800;
-  letter-spacing: .06em; text-transform: uppercase;
-  color: var(--ink3); cursor: pointer; transition: all .15s;
-  text-align: center;
-}
-
-.vmode-btn:last-child { border-right: none; }
-.vmode-btn.sel { background: var(--ink); color: var(--paper); }
+.upload-errors { color: var(--red); white-space: pre-line; overflow-wrap: anywhere; }
+.upload-errors:not(:empty) { margin-bottom: 10px; }
 
 /* ============================================================
    RUN BUTTON — broadsheet "PRESS" button
@@ -1006,6 +940,8 @@ select option { background: var(--paper); }
    ============================================================ */
 .typewriter-progress {
   display: none;
+  align-items: center;
+  gap: 8px;
   font-family: var(--mono);
   font-size: 12px;
   color: var(--ink3);
@@ -1016,6 +952,8 @@ select option { background: var(--paper); }
 }
 
 .typewriter-progress span { color: var(--red); }
+.typewriter-progress .press-cursor { flex-shrink: 0; }
+.typewriter-progress .art-btn { margin-left: auto; }
 
 /* ============================================================
    FALLACY BANNER — red editorial warning box
@@ -1097,6 +1035,46 @@ select option { background: var(--paper); }
   color: var(--ink4);
 }
 
+/* The verses, hadith and passages the layers were given to quote, so a
+   reader can hold a citation against its source. */
+.evidence { margin-bottom: 1rem; }
+
+details.evidence { border: 1px solid var(--rule-heavy); }
+
+.evidence summary {
+  padding: 9px 14px;
+  background: var(--paper2);
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.evidence ul { list-style: none; padding: 0 14px; }
+
+.evidence li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink2);
+  overflow-wrap: anywhere;
+}
+
+.evidence li:last-child { border-bottom: none; }
+
+.evidence-grade, .article-scipab, .exchange-model {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink4);
+}
+
 .article {
   border-top: 3px solid var(--ink);
   margin-bottom: 0;
@@ -1110,6 +1088,7 @@ select option { background: var(--paper); }
 
 .article.loading { border-top-color: var(--ink3); }
 .article.done { border-top-color: var(--lc, var(--ink)); }
+.article.failed { border-top-color: var(--red); }
 
 .article-head {
   padding: 10px 0 8px;
@@ -1168,6 +1147,7 @@ select option { background: var(--paper); }
   font-style: italic;
   color: var(--ink3);
   margin-bottom: 4px;
+  overflow-wrap: anywhere; /* model ids are long and have no spaces */
 }
 
 .article-status {
@@ -1186,6 +1166,7 @@ select option { background: var(--paper); }
 .article-status.pending { color: var(--ink4); border-color: var(--ink4); }
 .article-status.running { color: var(--red); border-color: var(--red); animation: blink 1s infinite; }
 .article-status.done2 { color: var(--ink); border-color: var(--ink); }
+.article-status.failed { color: var(--red); border-color: var(--red); }
 
 .article-body {
   padding: 0 0 14px 52px;
@@ -1221,12 +1202,17 @@ select option { background: var(--paper); }
   columns: 2;
   column-gap: 2rem;
   column-rule: 1px solid var(--rule);
+  overflow-wrap: anywhere;
 }
 
 .article-text strong {
   font-weight: 700;
   color: var(--ink);
 }
+
+:where(.article-text, .coach-text, .exchange-text, .lt-text) :where(p, ul, ol) { margin-bottom: .7em; }
+:where(.article-text, .coach-text, .exchange-text, .lt-text) > :last-child { margin-bottom: 0; }
+:where(.article-text, .coach-text, .exchange-text, .lt-text) :where(ul, ol) { padding-left: 1.4em; }
 
 /* Pull quote inside article */
 .pull-quote {
@@ -1278,7 +1264,6 @@ select option { background: var(--paper); }
 }
 
 .art-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.art-btn.playing { background: var(--red); color: var(--paper); border-color: var(--red); }
 
 .article-rule { border: none; border-top: 1px solid var(--rule); margin: 0; }
 
@@ -1308,6 +1293,7 @@ select option { background: var(--paper); }
 .sb-body { padding: 14px; }
 
 .sb-q {
+  display: block;
   font-family: var(--serif);
   font-size: 15px;
   font-style: italic;
@@ -1325,7 +1311,6 @@ select option { background: var(--paper); }
   font-style: italic;
   font-size: 13px;
   color: var(--ink);
-  outline: none;
   margin-bottom: 10px;
   resize: vertical;
   min-height: 50px;
@@ -1515,6 +1500,70 @@ select option { background: var(--paper); }
 .coach-text strong { font-weight: 700; color: var(--ink); }
 
 /* ============================================================
+   TELEMETRY INSIGHTS — what the numbers say about a run
+   ============================================================ */
+.insights {
+  border: 1px solid var(--rule-heavy);
+  margin-bottom: 1.5rem;
+}
+
+.insights-head, .spec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 7px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.insights-req {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--on-ink-2);
+}
+
+.insights-body { padding: 14px; }
+
+.insight {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-left: 3px solid var(--ink);
+  background: var(--paper2);
+}
+
+.insight.warn { border-left-color: var(--red); }
+
+.insight-title {
+  margin-bottom: 4px;
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.insight-title span { font-weight: 700; color: var(--ink3); }
+
+.insight-action {
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--ink2);
+}
+
+.insights-total { font-family: var(--mono); font-size: 10px; color: var(--ink4); }
+
+/* ============================================================
    AI vs AI — Match Report layout
    ============================================================ */
 .match-report {
@@ -1635,7 +1684,16 @@ select option { background: var(--paper); }
   color: var(--ink4);
 }
 
+.dots-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink4);
+}
+
 .match-round-dots {
+  flex-wrap: wrap;
   padding: 10px 16px;
   border-top: 1px solid var(--rule);
   display: flex;
@@ -1702,6 +1760,10 @@ select option { background: var(--paper); }
   align-items: center;
   gap: 5px;
 }
+
+/* The tape is red already. The dot is there only while the floor is open. */
+.booth-tape .ticker-dot { display: none; background: var(--paper); }
+.booth-tape.on .ticker-dot { display: block; }
 
 .booth-host {
   display: grid;
@@ -1813,10 +1875,15 @@ select option { background: var(--paper); }
 }
 
 /* Live controls */
+.live-typed {
+  margin-bottom: 0;
+  border-width: 1px 0;
+}
+
 .live-controls {
   padding: 12px 14px;
-  border-top: 1px solid var(--rule-heavy);
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 }
@@ -2117,12 +2184,14 @@ select option { background: var(--paper); }
   font-size: 12px;
   letter-spacing: .04em;
   z-index: 9999;
-  transform: translateY(150%);
+  transform: translateY(calc(100% + 2rem));
   /* Confident deceleration, not a spring. The overshoot was the one
      bouncy curve in a system that decelerates everywhere else. */
   transition: transform .3s cubic-bezier(.16, 1, .3, 1);
   border: 2px solid var(--paper);
   max-width: 320px;
+  overflow-wrap: anywhere;
+  pointer-events: none; /* it covers the page's corner and has no controls */
 }
 
 .telegram.show { transform: translateY(0); }
@@ -2138,48 +2207,158 @@ select option { background: var(--paper); }
 ::-webkit-scrollbar-thumb { background: var(--ink3); }
 ::-webkit-scrollbar-thumb:hover { background: var(--ink); }
 
-/* SVG Flowchart Styles — on the system palette, not a private one */
-svg rect { fill: var(--paper2); }
-svg .th { font-family: var(--cond); font-weight: 800; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--ink); }
-svg .ts { font-family: var(--mono); font-size: 9px; fill: var(--ink3); }
-
-.c-gray rect { stroke: var(--rule-heavy); }
-.c-amber rect { stroke: var(--warn); }
-.c-amber .ts, .c-amber .th { fill: var(--warn); }
-.c-teal rect { stroke: var(--ok); }
-.c-teal .ts, .c-teal .th { fill: var(--ok); }
-.c-red rect { stroke: var(--red); }
-.c-red .ts, .c-red .th { fill: var(--red); }
-.c-gold rect { stroke: var(--gold); }
-.c-gold .ts, .c-gold .th { fill: var(--gold); }
 /* ============================================================
-   SETTINGS BADGE
+   FLOWCHART — layer colours as in the pipeline, set by one class
+   per step
    ============================================================ */
-.settings-btn { display: flex; align-items: center; gap: 4px; }
-.settings-badge {
-  display: inline-block;
-  padding: 1px 5px;
-  border-radius: 0;
-  background: var(--red);
-  color: var(--on-ink);
-  font-size: 8px;
+.tab-kicker { margin-top: 1rem; }
+.tab-deck { margin-bottom: 1.5rem; }
+
+/* Any narrower and the labels would be too small to read, so it scrolls. */
+.flow { overflow-x: auto; margin-bottom: 1.5rem; }
+.flow svg { display: block; width: 100%; min-width: 440px; max-width: 520px; }
+.flow rect { fill: var(--paper2); stroke: currentColor; }
+.flow rect.tag { fill: none; }
+.flow rect.dashed { stroke-dasharray: 4 3; }
+.flow line { stroke: currentColor; }
+.flow line.link { stroke-dasharray: 3 2; }
+.flow text { fill: currentColor; text-anchor: middle; dominant-baseline: central; }
+.flow .th { font-family: var(--cond); font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.flow .ts { font-family: var(--mono); font-size: 10px; }
+
+.c-gray { color: var(--ink3); }
+.c-red { color: var(--red); }
+.c-gold { color: var(--gold); }
+.c-ink { color: var(--ink); }
+.c-rule { color: var(--rule); }
+
+.spec {
+  border: 1px solid var(--rule-heavy);
+  margin-bottom: 1.5rem;
+}
+
+.spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.spec-table tr + tr { border-top: 1px solid var(--rule); }
+.spec-table th, .spec-table td { padding: 9px 14px; text-align: left; vertical-align: top; }
+.spec-table th { width: 44px; font-family: var(--cond); font-weight: 800; color: var(--red); }
+.spec-table td:nth-child(2) { font-weight: 700; }
+.spec-table td:nth-child(3) { color: var(--ink3); }
+
+.spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.spec-grid > div { padding: 12px 14px; border-right: 1px solid var(--rule-heavy); }
+.spec-grid > div:last-child { border-right: none; }
+
+.spec-grid h3 {
+  margin-bottom: 4px;
   font-family: var(--cond);
-  font-weight: 800;
-  letter-spacing: .06em;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .1em;
   text-transform: uppercase;
-  transition: background .2s;
+}
+
+.spec-grid p { font-size: 12px; font-style: italic; line-height: 1.7; color: var(--ink2); }
+
+/* ============================================================
+   SETTINGS — a native <dialog>: Escape, focus and the page behind
+   it are the browser's job
+   ============================================================ */
+.settings-btn { display: flex; align-items: center; }
+
+.settings {
+  width: min(560px, calc(100% - 2rem));
+  max-height: 90vh;
+  margin: auto;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.settings::backdrop { background: rgba(10, 10, 8, .7); }
+
+.settings-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 4px 16px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.settings-head h2 {
+  font-family: var(--cond);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.settings-close {
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.settings-body { padding: 16px; display: grid; gap: 14px; }
+
+.settings-group {
+  min-width: 0; /* a fieldset refuses to shrink below its contents otherwise */
+  padding: 12px 14px;
+  border: 1px solid var(--rule-heavy);
+}
+
+.settings-group legend {
+  padding: 0 6px;
+  margin-left: -6px;
+  font-family: var(--cond);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.settings-group .cf-label:not(:first-of-type) { margin-top: 10px; }
+.settings-group > div { margin-top: 10px; }
+.settings-group > .notice { margin-top: 8px; }
+.settings-group code { font: inherit; }
+.settings-group ul { padding-left: 1.2em; }
+.settings-group li + li { margin-top: 6px; }
+.settings-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ============================================================
+   DISCLAIMER — binding product truth, never styled down
+   ============================================================ */
+.disclaimer {
+  max-width: 1200px;
+  margin: 2rem auto 1rem;
+  padding: .75rem 1rem 0;
+  border-top: 1px solid var(--rule-heavy);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink2);
 }
 
 /* ============================================================
    RESPONSIVE — < 768px
    One block. Two competing 768px blocks previously fought over
    .topic-grid, .tele-box and .match-combatants; the loser's rules
-   are gone, and the rules that targeted classes with no markup
-   (.mobile-settings-bar, .pipeline-article, .hist-entry, .stat-box)
-   went with them.
+   are gone.
    ============================================================ */
 @media (max-width: 768px) {
+  html { scroll-padding-top: 1rem; }
   body { font-size: 12px; }
+
+  /* Sticky, it would cover a third of a phone screen for good. */
+  .masthead { position: static; }
 
   .masthead-main {
     grid-template-columns: 1fr;
@@ -2220,32 +2399,18 @@ svg .ts { font-family: var(--mono); font-size: 9px; fill: var(--ink3); }
   .paper-tagline { font-size: 9px; }
 
   .config-inner { grid-template-columns: 1fr 1fr; }
-  .config-inner select,
-  .config-inner input { font-size: 11px; }
-
-  .src-grid { grid-template-columns: repeat(2, 1fr); }
-  .src-btn:nth-child(4n) { border-right: 1px solid var(--rule-heavy); }
-  .src-btn:nth-child(even) { border-right: none; }
-
-  .voice-grid { grid-template-columns: 1fr 1fr; }
 
   .cat-strip { flex-wrap: wrap; gap: 4px; }
   .cat-btn { font-size: 9px; padding: 5px 8px; }
   .sub-strip { flex-wrap: wrap; }
   .sub-btn { font-size: 9px; padding: 3px 8px; }
 
-  /* Single column. The 3n / -n+3 edge rules below are written for the
-     3-up desktop grid, so they are re-stated for a 1-up grid instead of
-     left to leave a stray rule hanging off the last card in each row. */
   .topic-grid { grid-template-columns: 1fr; }
-  .topic-card,
-  .topic-card:nth-child(3n) { border-right: none; }
-  .topic-card:nth-last-child(-n+3) { border-bottom: 1px solid var(--rule-heavy); }
-  .topic-card:last-child { border-bottom: none; }
 
   .tone-row { flex-wrap: wrap; gap: 4px; }
 
-  .press-btn { font-size: 13px; padding: 12px 16px; }
+  .press-btn { flex-direction: column; gap: 4px; font-size: 13px; padding: 12px 16px; }
+  .press-subtext { letter-spacing: .15em; }
 
   .tele-box { grid-template-columns: repeat(3, 1fr); }
   .tele-cell { padding: 6px 8px; }
@@ -2258,7 +2423,7 @@ svg .ts { font-family: var(--mono); font-size: 9px; fill: var(--ink3); }
 
   .score-inset-body { grid-template-columns: 1fr; }
   .score-col { border-right: none; padding: 0 0 12px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
-  .score-col:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .score-col:last-child { border-bottom: none; padding: 0; margin-bottom: 0; }
 
   .export-strip { flex-wrap: wrap; gap: 4px; padding: 10px 1rem; }
   .export-btn { font-size: 10px; padding: 5px 10px; }
@@ -2269,6 +2434,9 @@ svg .ts { font-family: var(--mono); font-size: 9px; fill: var(--ink3); }
   .match-fighter { border-right: none; border-bottom: 1px solid var(--rule-heavy); padding: 12px; }
   .match-fighter:last-child { border-bottom: none; }
   .live-turn { grid-template-columns: 70px 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .spec-grid > div { border-right: none; border-bottom: 1px solid var(--rule-heavy); }
+  .spec-grid > div:last-child { border-bottom: none; }
   .mr-scores { grid-template-columns: 1fr; }
   .mr-fighter { border-right: none; border-bottom: 1px solid var(--rule-heavy); }
   .mr-fighter:last-child { border-bottom: none; }
@@ -2281,9 +2449,6 @@ svg .ts { font-family: var(--mono); font-size: 9px; fill: var(--ink3); }
   .tele-cell:nth-child(3n) { border-right: 1px solid var(--rule-heavy); }
   .tele-cell:nth-child(even) { border-right: none; }
   .tele-cell:nth-child(-n+4) { border-bottom: 1px solid var(--rule-heavy); }
-  .src-grid { grid-template-columns: 1fr; }
-  .src-btn, .src-btn:nth-child(4n) { border-right: none; }
-  .voice-grid { grid-template-columns: 1fr; }
   .live-turn { grid-template-columns: 1fr; gap: 4px; }
 }
 
@@ -2297,8 +2462,8 @@ svg .ts { font-family: var(--mono); font-size: 9px; fill: var(--ink3); }
    The type stays put; only the padding grows.
    ============================================================ */
 @media (pointer: coarse), (max-width: 768px) {
-  .nav-item, .cat-btn, .sub-btn, .tone-pill, .art-btn,
-  .export-btn, .archive-clear, .vmode-btn, .settings-btn {
+  .nav-item, .cat-btn, .sub-btn, .tone-pill, .toggle-item, .art-btn,
+  .export-btn, .archive-clear, .settings-btn {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -2314,11 +2479,14 @@ svg .ts { font-family: var(--mono); font-size: 9px; fill: var(--ink3); }
 
   /* Already generous — just guarantee the floor. */
   .press-btn, .match-run-btn, .live-ctrl-btn, .custom-btn,
-  .url-use, .sb-submit, .file-label {
+  .sb-submit, .file-label {
     min-height: 44px;
   }
 
-  .topic-card, .archive-entry, .src-btn, .acc-head { min-height: 44px; }
+  .topic-card, .archive-entry, .acc-head, .evidence summary { min-height: 44px; }
+
+  /* iOS zooms the whole page in on a field set smaller than 16px. */
+  select, .text-input, .custom-in, .sb-in { min-height: 44px; font-size: 16px; }
 }
 
 /* iOS safe area padding */
@@ -2406,10 +2574,10 @@ svg .ts { font-family: var(--mono); font-size: 9px; fill: var(--ink3); }
   /* Hide everything interactive/navigational — only the print header,
      the reasoning layers, score/coach summary, and the disclaimer print. */
   .masthead,
-  .front-grid, .config-block, .accordion, .press-btn,
+  .front-page, .config-block, .accordion, .press-btn,
   .tele-box, #tw-progress, .fallacy-alert,
   .socratic-broadside, .export-strip, .telegram,
-  #settings-modal, .live-avatar-wrap { display: none !important; }
+  .art-btn, .settings { display: none !important; }
 
   .print-header { display: flex !important; }
 
@@ -2417,6 +2585,9 @@ svg .ts { font-family: var(--mono); font-size: 9px; fill: var(--ink3); }
   .page-watermark { width: 55vw; opacity: 1; } /* image itself is baked at 25% */
 
   .article { break-inside: avoid; page-break-inside: avoid; }
+
+  /* The bars are the scores, so they print even with backgrounds switched off. */
+  .score-bar-wrap, .score-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   a[href]::after { content: none; } /* no browser-injected URL clutter */
 }

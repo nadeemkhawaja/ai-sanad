@@ -1,0 +1,15 @@
+# Example: replace YOUR_USER, then copy to /etc/systemd/system/
+[Unit]
+Description=AI-Sanad
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/apps/ai-sanad
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+Environment=PORT=3210
+
+[Install]
+WantedBy=multi-user.target

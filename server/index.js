@@ -2,7 +2,8 @@ import { writeFileSync, unlinkSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import app from './app.js';
+import app, { loadLibrary } from './app.js';
+import { configuredProviders } from '../lib/free-providers.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT_FILE = path.join(__dirname, '..', '.server-port');
@@ -43,26 +44,34 @@ function primaryIp() {
   return priv || filtered[0] || null;
 }
 
-const server = app.listen(REQUESTED_PORT, HOST, () => {
+const server = app.listen(REQUESTED_PORT, HOST, (err) => {
+  if (err) {
+    console.error(err.code === 'EADDRINUSE'
+      ? `\n  Port ${REQUESTED_PORT} is already in use. Stop the other server, or start this one with another PORT.\n`
+      : `\n  Could not start: ${err.message}\n`);
+    process.exit(1);
+  }
   const { port } = server.address();
-  const primary = primaryIp();
-  try {
-    writeFileSync(
-      PORT_FILE,
-      JSON.stringify({ port, ip: primary?.address || '127.0.0.1' }),
-    );
-  } catch {}
+  try { writeFileSync(PORT_FILE, JSON.stringify({ port })); } catch {}
+  // Name only addresses that answer: HOST may limit the server to one of them.
+  const everywhere = HOST === '0.0.0.0' || HOST === '::';
+  const primary = everywhere ? primaryIp() : null;
   console.log(`\n  ✅  Express server listening on ${HOST}:${port}`);
   if (primary) {
     console.log(`  🌐  Primary IP detected: ${primary.address} (${primary.name})`);
     console.log(`  →  http://${primary.address}:${port}`);
   }
-  console.log(`  →  http://localhost:${port}`);
-  const others = lanAddresses().filter((i) => i.address !== primary?.address);
+  console.log(`  →  http://${everywhere || HOST === '127.0.0.1' ? 'localhost' : HOST}:${port}`);
+  const others = everywhere ? lanAddresses().filter((i) => i.address !== primary?.address) : [];
   for (const { name, address } of others) {
     console.log(`     also: http://${address}:${port}   (${name})`);
   }
-  console.log('  🔑  API key loaded from .env\n');
+  const { LOCAL_LLM_BASE_URL, LOCAL_LLM_MODEL } = process.env;
+  const free = configuredProviders();
+  console.log(`  🧠  Local model: ${LOCAL_LLM_BASE_URL ? `${LOCAL_LLM_MODEL || 'llama3.2'} at ${LOCAL_LLM_BASE_URL}` : 'not configured'}`);
+  console.log(`  🔑  Free-tier keys: ${free.length ? free.join(', ') : 'none, set at least one in .env'}`);
+  // Read now rather than during the first reader's first question.
+  setImmediate(() => console.log(`  📚  Library: ${loadLibrary().size.toLocaleString('en-US')} verses and hadith\n`));
 });
 
 function cleanup() {
