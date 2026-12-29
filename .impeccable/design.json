@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-30T17:08:36.925498+00:00",
+  "title": "Design System: AI-Minaret",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "oklch(15% 0.004 100)",
+        "tonalRamp": [
+          "oklch(15% 0.004 100)",
+          "oklch(26% 0.005 100)",
+          "oklch(37% 0.006 100)",
+          "oklch(48% 0.007 100)",
+          "oklch(60% 0.008 100)",
+          "oklch(72% 0.008 95)",
+          "oklch(84% 0.008 92)",
+          "oklch(95% 0.008 90)"
+        ]
+      },
+      "ink-2": {
+        "role": "primary",
+        "displayName": "Ink 2",
+        "canonical": "oklch(28% 0.005 100)",
+        "tonalRamp": [
+          "oklch(15% 0.004 100)",
+          "oklch(26% 0.005 100)",
+          "oklch(37% 0.006 100)",
+          "oklch(48% 0.007 100)",
+          "oklch(60% 0.008 100)",
+          "oklch(72% 0.008 95)",
+          "oklch(84% 0.008 92)",
+          "oklch(95% 0.008 90)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "oklch(46% 0.006 100)",
+        "tonalRamp": [
+          "oklch(15% 0.004 100)",
+          "oklch(26% 0.005 100)",
+          "oklch(37% 0.006 100)",
+          "oklch(48% 0.007 100)",
+          "oklch(60% 0.008 100)",
+          "oklch(72% 0.008 95)",
+          "oklch(84% 0.008 92)",
+          "oklch(95% 0.008 90)"
+        ]
+      },
+      "ink-4": {
+        "role": "neutral",
+        "displayName": "Ink 4",
+        "canonical": "oklch(46.5% 0.011 96)",
+        "tonalRamp": [
+          "oklch(15% 0.004 100)",
+          "oklch(26% 0.005 100)",
+          "oklch(37% 0.006 100)",
+          "oklch(48% 0.007 100)",
+          "oklch(60% 0.008 100)",
+          "oklch(72% 0.008 95)",
+          "oklch(84% 0.008 92)",
+          "oklch(95% 0.008 90)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(98% 0.008 90)",
+        "tonalRamp": [
+          "oklch(15% 0.004 100)",
+          "oklch(26% 0.005 100)",
+          "oklch(37% 0.006 100)",
+          "oklch(48% 0.007 100)",
+          "oklch(60% 0.008 100)",
+          "oklch(84% 0.008 92)",
+          "oklch(93% 0.008 90)",
+          "oklch(98% 0.008 90)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper 2",
+        "canonical": "oklch(96% 0.008 88)",
+        "tonalRamp": [
+          "oklch(15% 0.004 100)",
+          "oklch(26% 0.005 100)",
+          "oklch(37% 0.006 100)",
+          "oklch(48% 0.007 100)",
+          "oklch(60% 0.008 100)",
+          "oklch(84% 0.008 92)",
+          "oklch(93% 0.008 90)",
+          "oklch(98% 0.008 90)"
+        ]
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Paper 3",
+        "canonical": "oklch(92% 0.011 88)",
+        "tonalRamp": [
+          "oklch(15% 0.004 100)",
+          "oklch(26% 0.005 100)",
+          "oklch(37% 0.006 100)",
+          "oklch(48% 0.007 100)",
+          "oklch(60% 0.008 100)",
+          "oklch(84% 0.008 92)",
+          "oklch(93% 0.008 90)",
+          "oklch(98% 0.008 90)"
+        ]
+      },
+      "press-red": {
+        "role": "secondary",
+        "displayName": "Press Red",
+        "canonical": "oklch(51% 0.198 19)",
+        "tonalRamp": [
+          "oklch(15% 0.07 19)",
+          "oklch(26% 0.11 19)",
+          "oklch(37% 0.15 19)",
+          "oklch(51% 0.198 19)",
+          "oklch(62% 0.18 19)",
+          "oklch(74% 0.14 19)",
+          "oklch(85% 0.09 19)",
+          "oklch(95% 0.03 19)"
+        ]
+      },
+      "press-red-bright": {
+        "role": "secondary",
+        "displayName": "Press Red Bright",
+        "canonical": "oklch(58% 0.212 19)",
+        "tonalRamp": [
+          "oklch(15% 0.07 19)",
+          "oklch(26% 0.11 19)",
+          "oklch(37% 0.15 19)",
+          "oklch(51% 0.198 19)",
+          "oklch(62% 0.18 19)",
+          "oklch(74% 0.14 19)",
+          "oklch(85% 0.09 19)",
+          "oklch(95% 0.03 19)"
+        ]
+      },
+      "inquiry-gold": {
+        "role": "tertiary",
+        "displayName": "Inquiry Gold",
+        "canonical": "oklch(50% 0.104 84)",
+        "tonalRamp": [
+          "oklch(15% 0.04 84)",
+          "oklch(26% 0.06 84)",
+          "oklch(37% 0.08 84)",
+          "oklch(48% 0.11 84)",
+          "oklch(64% 0.128 84)",
+          "oklch(75% 0.11 84)",
+          "oklch(86% 0.07 84)",
+          "oklch(95% 0.03 84)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "rgba(10,10,8,0.15)"
+      },
+      "rule-heavy": {
+        "role": "neutral",
+        "displayName": "Structural Rule",
+        "canonical": "rgba(10,10,8,0.7)"
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Ok",
+        "canonical": "oklch(45% 0.109 158)"
+      },
+      "info": {
+        "role": "tertiary",
+        "displayName": "Info",
+        "canonical": "oklch(45% 0.129 255)"
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Warn",
+        "canonical": "oklch(52% 0.113 72)"
+      },
+      "ok-ink": {
+        "role": "tertiary",
+        "displayName": "Ok (on ink)",
+        "canonical": "oklch(83% 0.164 148)"
+      },
+      "info-ink": {
+        "role": "tertiary",
+        "displayName": "Info (on ink)",
+        "canonical": "oklch(72% 0.135 253)"
+      },
+      "warn-ink": {
+        "role": "tertiary",
+        "displayName": "Warn (on ink)",
+        "canonical": "oklch(83% 0.148 81)"
+      },
+      "weak-ink": {
+        "role": "tertiary",
+        "displayName": "Weak (on ink)",
+        "canonical": "oklch(70% 0.163 22)"
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On Ink",
+        "canonical": "oklch(98% 0.008 90)"
+      },
+      "on-ink-2": {
+        "role": "neutral",
+        "displayName": "On Ink Secondary",
+        "canonical": "rgba(250, 248, 243, 0.62)"
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Focus Ring",
+        "canonical": "oklch(51% 0.198 19)"
+      }
+    },
+    "typographyMeta": {
+      "masthead": {
+        "displayName": "Masthead",
+        "purpose": "The paper name. Once per page, never reused."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "The front-page headline. Italic spans inside take Press Red."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Each pipeline layer's article headline and the coaching column title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Topic-card heads and archive entries."
+      },
+      "quote": {
+        "displayName": "Pull Quote",
+        "purpose": "Column-spanning quotes between a 3px double top rule and a hairline bottom rule."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base document size, inputs, general copy."
+      },
+      "body-article": {
+        "displayName": "Article Body",
+        "purpose": "Two-column layer output and coaching copy. The only type set larger than base, because it is the only type read continuously."
+      },
+      "deck": {
+        "displayName": "Deck",
+        "purpose": "Italic standfirsts, decks, transcripts, verdict prose. The system's voice for commentary rather than chrome."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav items, panel headers, pills, buttons, config labels. Always uppercase."
+      },
+      "label-micro": {
+        "displayName": "Micro Label",
+        "purpose": "Section eyebrows, bylines, kickers. The widest tracking in the system."
+      },
+      "label-loud": {
+        "displayName": "Loud Label",
+        "purpose": "The PRESS button and the Arena run button only."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Hanging layer numbers and match scores. Paper 3 until the layer completes."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Telemetry labels, model IDs, source footnotes, badges, timestamps."
+      },
+      "data-value": {
+        "displayName": "Data Value",
+        "purpose": "Telemetry values and toast copy."
+      },
+      "script-naskh": {
+        "displayName": "Naskh Script",
+        "purpose": "Arabic and Urdu body copy substitution under html[lang=ar] / html[lang=ur]."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "The system's elevation answer. Depth comes from rules, tonal paper layering, and ink inversion. No surface in this interface casts a shadow."
+      },
+      {
+        "name": "recording-pulse",
+        "value": "0 0 0 0 rgba(196,18,48,0.4) -> 0 0 0 6px rgba(196,18,48,0)",
+        "purpose": "The only box-shadow in the stylesheet. An expanding Press Red ring on an active microphone; a live-state signal, never elevation. Under prefers-reduced-motion it holds as a static 3px ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "0.15s",
+        "purpose": "Default transition for color, border-color, and background on hover/select. Needs no justification."
+      },
+      {
+        "name": "state-fast",
+        "value": "0.12s",
+        "purpose": "Checkbox fill and other small binary flips."
+      },
+      {
+        "name": "reveal",
+        "value": "0.3s",
+        "purpose": "The PRESS button's Press Red wipe and the toast slide-in."
+      },
+      {
+        "name": "article-in",
+        "value": "0.4s ease both (opacity 0->1, translateY 8px->0)",
+        "purpose": "Entrance for a completed pipeline layer; 0.25-0.3s for transcript rows."
+      },
+      {
+        "name": "ease-decelerate",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Score bars filling over 1.2s."
+      },
+      {
+        "name": "ease-decelerate-strong",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Toast entrance. Replaced a spring overshoot; the system decelerates, it does not bounce."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce)",
+        "purpose": "Targeted, not a blanket kill: looping indicators keep their colour and drop only movement, so every state they encoded still reads."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "mobile",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "PRESS Button",
+      "kind": "button",
+      "refersTo": "button-press",
+      "description": "The primary action that runs the reasoning pipeline. Full-width ink block whose hover wipes a Press Red panel across from the left.",
+      "html": "<button class=\"ds-press\"><span>Run The Pipeline</span><span class=\"ds-press-sub\">5 LAYERS</span></button>",
+      "css": ".ds-press { position: relative; overflow: hidden; width: 100%; padding: 16px; background: var(--ink, #0a0a08); color: var(--paper, #faf8f3); border: none; border-radius: 0; cursor: pointer; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 15px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 14px; transition: background .2s; } .ds-press::before { content: ''; position: absolute; left: -100%; top: 0; bottom: 0; width: 100%; background: var(--red, #c41230); transition: left .3s; } .ds-press:hover::before { left: 0; } .ds-press > span { position: relative; z-index: 1; } .ds-press-sub { font-size: 10px; font-weight: 400; letter-spacing: .3em; opacity: .7; } .ds-press:focus-visible { outline: 2px solid var(--red, #c41230); outline-offset: 2px; } .ds-press:disabled { background: var(--ink3, #5a5a52); cursor: not-allowed; } .ds-press:disabled::before { display: none; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The default secondary action. Transparent with a structural border; inverts to an ink block on hover.",
+      "html": "<button class=\"ds-btn-ghost\">Copy</button>",
+      "css": ".ds-btn-ghost { background: none; border: 1px solid rgba(10,10,8,0.7); border-radius: 0; padding: 3px 10px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3, #5a5a52); cursor: pointer; transition: all .15s; } .ds-btn-ghost:hover { background: var(--ink, #0a0a08); color: var(--paper, #faf8f3); border-color: var(--ink, #0a0a08); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--red, #c41230); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tone Pill",
+      "kind": "chip",
+      "refersTo": "button-tone-pill",
+      "description": "Single-select typographic pill. Selection is ink inversion, never a tint or a highlight.",
+      "html": "<div class=\"ds-pill-row\"><button class=\"ds-pill ds-pill--sel\">Plain</button><button class=\"ds-pill\">Academic</button><button class=\"ds-pill\">Socratic</button></div>",
+      "css": ".ds-pill-row { display: flex; gap: 6px; flex-wrap: wrap; } .ds-pill { background: none; border: 1px solid rgba(10,10,8,0.7); border-radius: 0; padding: 4px 12px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3, #5a5a52); cursor: pointer; transition: all .15s; } .ds-pill:hover { border-color: var(--ink, #0a0a08); color: var(--ink, #0a0a08); } .ds-pill--sel { background: var(--ink, #0a0a08); color: var(--paper, #faf8f3); border-color: var(--ink, #0a0a08); } .ds-pill:focus-visible { outline: 2px solid var(--red, #c41230); outline-offset: 2px; }"
+    },
+    {
+      "name": "Field & Select",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Paper-filled square field with a structural border that darkens to solid ink on focus. Selects strip native chrome for an inline ink chevron.",
+      "html": "<div class=\"ds-field-wrap\"><div class=\"ds-field-label\">Argument Depth</div><input class=\"ds-field\" type=\"text\" placeholder=\"Write your own question…\" /><select class=\"ds-field ds-field--select\"><option>Brief (20-50 words)</option><option>Standard (80-120 words)</option></select></div>",
+      "css": ".ds-field-wrap { display: grid; gap: 8px; max-width: 320px; } .ds-field-label { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3, #5a5a52); } .ds-field { width: 100%; background: var(--paper, #faf8f3); border: 1px solid rgba(10,10,8,0.7); border-radius: 0; padding: 8px 10px; font-family: 'Libre Baskerville', Georgia, serif; font-size: 13px; color: var(--ink, #0a0a08); outline: none; transition: border-color .15s; } .ds-field::placeholder { color: var(--ink4, #9a9a8e); font-style: italic; } .ds-field:focus { border-color: var(--ink, #0a0a08); } .ds-field--select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 26px; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230a0a08' stroke-width='1.5' fill='none'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 8px center; }"
+    },
+    {
+      "name": "Topic Card Grid",
+      "kind": "card",
+      "refersTo": "card-topic",
+      "description": "Shared-border grid of real <button> elements — focusable and keyboard-operable. One outer structural border, children divided by shared rules, selection by ink inversion with a Press Red check mark.",
+      "html": "<div class=\"ds-topic-grid\"><button class=\"ds-topic-card ds-topic-card--sel\" aria-pressed=\"true\"><div class=\"ds-tc-label\">Quranic Sciences</div><div class=\"ds-tc-head\">The Seven Ahruf</div><div class=\"ds-tc-sub\">Modes of Recitation</div><div class=\"ds-tc-check\">✓</button></div><button class=\"ds-topic-card\" aria-pressed=\"false\"><div class=\"ds-tc-label\">Quranic Sciences</div><div class=\"ds-tc-head\">Abrogation (Naskh)</div><div class=\"ds-tc-sub\">Do later verses cancel earlier ones?</button></div></div>",
+      "css": ".ds-topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid rgba(10,10,8,0.7); overflow: hidden; } .ds-topic-card { display: block; width: 100%; text-align: left; font: inherit; color: inherit; border: none; border-radius: 0; position: relative; padding: 11px 13px; border-right: 1px solid rgba(10,10,8,0.7); background: var(--paper, #faf8f3); cursor: pointer; transition: background .15s; } .ds-topic-card:last-child { border-right: none; } .ds-topic-card:hover { background: var(--paper2, #f2efea); } .ds-topic-card--sel { background: var(--ink, #0a0a08); color: var(--paper, #faf8f3); } .ds-tc-label { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; color: var(--red, #c41230); margin-bottom: 5px; } .ds-topic-card--sel .ds-tc-label { color: var(--paper3, #e8e4dc); } .ds-tc-head { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 700; line-height: 1.25; margin-bottom: 3px; } .ds-tc-sub { font-family: 'Libre Baskerville', Georgia, serif; font-size: 12px; font-style: italic; color: var(--ink3, #5a5a52); line-height: 1.4; } .ds-topic-card--sel .ds-tc-sub { color: rgba(255,255,255,.7); } .ds-tc-check { position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; background: var(--red, #c41230); color: #fff; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; } .ds-topic-card:focus-visible { outline: 2px solid var(--red, #c41230); outline-offset: -4px; }"
+    },
+    {
+      "name": "Masthead Nav",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Uppercase condensed nav separated by hairline verticals, with Press Red hover and an offset underline on active.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-item ds-nav-item--active\">Pipeline</button><button class=\"ds-nav-item\">Arena</button><button class=\"ds-nav-item\">Live</button><button class=\"ds-nav-item\">Export</button></nav>",
+      "css": ".ds-nav { display: flex; gap: 0; } .ds-nav-item { background: none; border: none; border-right: 1px solid rgba(10,10,8,0.15); border-radius: 0; padding: 4px 10px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2, #2c2c28); cursor: pointer; transition: color .15s; } .ds-nav-item:last-child { border-right: none; } .ds-nav-item:hover { color: var(--red, #c41230); } .ds-nav-item--active { color: var(--red, #c41230); text-decoration: underline; text-underline-offset: 3px; } .ds-nav-item:focus-visible { outline: 2px solid var(--red, #c41230); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ruled Panel",
+      "kind": "custom",
+      "refersTo": "panel-header",
+      "description": "The system's most repeated silhouette: a solid ink header strip carrying an uppercase label, over a bordered body.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-panel-head\"><span>Configuration</span><span class=\"ds-panel-badge\">READY</span></div><div class=\"ds-panel-body\">Panel contents sit on paper inside a structural border. The header is the only filled element.</div></div>",
+      "css": ".ds-panel { border: 1px solid rgba(10,10,8,0.7); background: var(--paper, #faf8f3); } .ds-panel-head { background: var(--ink, #0a0a08); color: var(--paper, #faf8f3); padding: 6px 14px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; } .ds-panel-badge { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 9px; font-weight: 700; letter-spacing: .05em; padding: 1px 6px; border: 1px solid currentColor; } .ds-panel-body { padding: 14px; font-family: 'Libre Baskerville', Georgia, serif; font-size: 13px; line-height: 1.55; color: var(--ink2, #2c2c28); }"
+    },
+    {
+      "name": "Pipeline Article",
+      "kind": "custom",
+      "refersTo": "card-topic",
+      "description": "The signature component and the North Star made literal: a hanging numeral, a rule-extended section eyebrow, and an italic deck printing the chain of transmission for that layer.",
+      "html": "<article class=\"ds-article\"><div class=\"ds-article-head\"><div class=\"ds-article-number\">2</div><div class=\"ds-article-meta\"><div class=\"ds-article-section\">C — Complication</div><div class=\"ds-article-headline\">Argument Builder</div><div class=\"ds-article-deck\">AI Scholar · Drawing on Tafsir Ibn Kathir &amp; Al-Qurtubi · Primary Model (LOCAL) · claude-opus-4-8</div></div><div class=\"ds-article-status\">DONE</div></div><hr class=\"ds-article-rule\" /><div class=\"ds-article-body\">Three evidence-backed arguments, each with a claim, its evidence, and a concrete example.</div><div class=\"ds-article-footer\"><span class=\"ds-meta\">↑ <b>1,842</b> in</span><span class=\"ds-meta\">↓ <b>1,134</b> out</span><span class=\"ds-meta\">eff <b>0.62</b></span></div></article>",
+      "css": ".ds-article { border-top: 3px solid var(--ink, #0a0a08); background: var(--paper, #faf8f3); } .ds-article-head { padding: 10px 0 8px; display: flex; align-items: flex-start; gap: 12px; } .ds-article-number { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 36px; font-weight: 900; line-height: 1; color: var(--red, #c41230); width: 40px; text-align: right; flex-shrink: 0; } .ds-article-meta { flex: 1; } .ds-article-section { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 9px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; color: var(--red, #c41230); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; } .ds-article-section::after { content: ''; flex: 1; height: 1px; background: rgba(10,10,8,0.15); } .ds-article-headline { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; font-weight: 700; line-height: 1.15; margin-bottom: 3px; color: var(--ink, #0a0a08); } .ds-article-deck { font-family: 'Libre Baskerville', Georgia, serif; font-size: 12px; font-style: italic; color: var(--ink3, #5a5a52); } .ds-article-status { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 9px; font-weight: 700; letter-spacing: .1em; padding: 2px 8px; border: 1px solid var(--ink, #0a0a08); color: var(--ink, #0a0a08); align-self: flex-start; flex-shrink: 0; } .ds-article-rule { border: none; border-top: 1px solid rgba(10,10,8,0.15); margin: 0; } .ds-article-body { padding: 10px 0 14px 52px; font-family: 'Libre Baskerville', Georgia, serif; font-size: 14px; line-height: 1.85; color: var(--ink2, #2c2c28); } .ds-article-footer { padding: 8px 0 8px 52px; border-top: 1px solid rgba(10,10,8,0.15); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .ds-meta { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 9px; letter-spacing: .05em; color: var(--ink4, #9a9a8e); } .ds-meta b { color: var(--ink2, #2c2c28); }"
+    },
+    {
+      "name": "Telemetry Box",
+      "kind": "custom",
+      "refersTo": "panel-header",
+      "description": "Five equal cells in one ruled table. An updated cell lights to Paper 2 rather than animating.",
+      "html": "<div class=\"ds-tele\"><div class=\"ds-tele-cell ds-tele-cell--lit\"><div class=\"ds-tele-label\">↑ Input</div><div class=\"ds-tele-val\">8,214</div><div class=\"ds-tele-unit\">tokens</div></div><div class=\"ds-tele-cell\"><div class=\"ds-tele-label\">↓ Output</div><div class=\"ds-tele-val\">5,097</div><div class=\"ds-tele-unit\">tokens</div></div><div class=\"ds-tele-cell\"><div class=\"ds-tele-label\">⏱ Time</div><div class=\"ds-tele-val\">42.6</div><div class=\"ds-tele-unit\">seconds</div></div></div>",
+      "css": ".ds-tele { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(10,10,8,0.7); background: var(--paper, #faf8f3); } .ds-tele-cell { padding: 10px 12px; border-right: 1px solid rgba(10,10,8,0.7); text-align: center; transition: background .3s; } .ds-tele-cell:last-child { border-right: none; } .ds-tele-cell--lit { background: var(--paper2, #f2efea); } .ds-tele-label { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink4, #9a9a8e); margin-bottom: 4px; } .ds-tele-val { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 16px; font-weight: 700; color: var(--ink, #0a0a08); line-height: 1; } .ds-tele-unit { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 9px; color: var(--ink4, #9a9a8e); margin-top: 2px; }"
+    },
+    {
+      "name": "Telegram Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Ink block with a paper border and a 4px status rail. The only spring easing in the system.",
+      "html": "<div class=\"ds-toast ds-toast--ok\">3 document(s) uploaded and parsed</div>",
+      "css": ".ds-toast { display: inline-block; background: var(--ink, #0a0a08); color: var(--paper, #faf8f3); padding: 10px 16px; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 12px; letter-spacing: .04em; border: 2px solid var(--paper, #faf8f3); max-width: 320px; } .ds-toast--ok { border-left: 4px solid #4ade80; } .ds-toast--err { border-left: 4px solid var(--red, #c41230); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Isnad",
+    "overview": "A hadith is only as good as its chain. Before you read what was said, you read who carried it, from whom, and how reliably — and the chain is not a footnote, it is part of the text. This interface is that discipline made visual. Every layer of reasoning arrives with its transmission printed beside it: which model spoke, at which provider, drawing on which sources, at what token cost. Print is the medium that forces attribution, so the surface is a broadsheet — cream paper, black ink, hairline rules, and columns of set type. Nothing here floats, glows, or animates its way to authority. Authority is a byline and a citation.\n\nThe temperament is scholarly and quiet: closer to a manuscript than a newsroom. Type and rules carry the page; motion is a rare exception, not an ambience. Density is high and deliberate — 13px body copy, 9–11px labels, hairline dividers instead of gaps — because the reader came for substance and the format should let a great deal of it sit on one screen without shouting. The paper carries a faint SVG grain at 2.5% opacity, and that is the loudest texture in the system.\n\nThis world was chosen against a specific one, and the rejection is binding. AI-Minaret is the opposite of the default AI-product interface: not dark, not purple, not glowing, not gradient-accented, not rounded-sans, not a vertical stack of floating cards. Future work may not drift back toward that world under any justification. Where this system needs more presence, it finds it in scale, weight, rule-thickness, and inversion — never in light effects.",
+    "keyCharacteristics": [
+      "Cream paper (#faf8f3) and near-black ink (#0a0a08) carry ~95% of every screen.",
+      "Four typefaces with four non-overlapping jobs: Playfair Display speaks, Libre Baskerville explains, Barlow Condensed labels, Courier Prime measures.",
+      "Zero corner radius on every rectangle; circles only for status dots.",
+      "Zero shadows. Depth is rules, tonal paper layering, and ink-block inversion.",
+      "Body copy sets in two columns with a hairline column rule, collapsing to one below 768px.",
+      "Press Red is the only saturated color in normal use, and it is rationed."
+    ],
+    "rules": [
+      {
+        "name": "The Ink and Paper Rule",
+        "body": "Two colors do the work. Any third color on a screen must be able to name its job in one word — accent, inquiry, or score. A color with no job is not added.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reserved Gold Rule",
+        "body": "Inquiry Gold belongs to the moments the system stops asserting and starts asking. Never use it for output, success, warning, or general warmth. If a new feature interrogates the user or itself, it may claim gold; nothing else may.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scorecard Exception",
+        "body": "The four score colors are the only hues in the system that come from outside the ink/paper/red/gold world, and they are quarantined to numeric verdict states and the toast rail. Never promote one into a UI accent, a button, a border, or a chart series.",
+        "section": "colors"
+      },
+      {
+        "name": "The Inversion Rule",
+        "body": "Emphasis is a filled ink block with paper-colored text, not a shadow, a glow, or a tint. Selected, active, primary, and authoritative all render the same way: ink fill, paper type.",
+        "section": "colors"
+      },
+      {
+        "name": "The Four Voices Rule",
+        "body": "Playfair speaks, Libre Baskerville explains, Barlow Condensed labels, Courier Prime measures. No family may take another's job, and there is no fifth family. Noto Naskh Arabic is a script substitution for ar/ur body copy, not a fifth voice.",
+        "section": "typography"
+      },
+      {
+        "name": "The Uppercase Label Rule",
+        "body": "Every use of Barlow Condensed is uppercase, tracked at 0.04em or wider, and weight 700 or heavier. Barlow never sets a sentence. If a string needs sentence case, it is not a label — set it in Libre Baskerville.",
+        "section": "typography"
+      },
+      {
+        "name": "The Instrument Rule",
+        "body": "Anything the machine measured — tokens, seconds, efficiency ratios, model identifiers, file names, dates — is Courier Prime. Anything the machine argued is Libre Baskerville. The reader can tell measurement from claim at a glance without reading either.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule, Not The Box Rule",
+        "body": "Separation is a 1px hairline or a 3px double terminator. Not a gap, not a shadow, not a rounded container. When two things need to be distinguished, draw the line.",
+        "section": "layout"
+      },
+      {
+        "name": "The Shared Border Rule",
+        "body": "Grids set gap: 0 and take a single outer border, with children carrying border-right and border-bottom and :last-child / :nth-child(Nn) clearing the edges. New grids follow this construction so they read as tables, not as card decks.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Surfaces sit on the page, not above it. If a new element needs to read as elevated, give it a heavier border, the next tonal paper step, or ink inversion. Adding a shadow to this system breaks it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Zero Radius Rule",
+        "body": "border-radius: 0 on every rectangle, with no exception for \"small\" elements or \"friendly\" controls. Curvature in this system belongs to circles that indicate state, and to nothing else.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Quiet Motion Rule",
+        "body": "Motion acknowledges an action or announces an arrival, then stops. A 0.15s color transition is the default and needs no justification; anything that loops indefinitely does.",
+        "section": "components"
+      },
+      {
+        "name": "The Two Grounds Rule",
+        "section": "colors",
+        "body": "Every semantic colour has a paper variant and an ink variant, and they are not interchangeable. Before using one, ask which ground it will print on: --ok on cream, --ok-ink on an ink block."
+      },
+      {
+        "name": "The One Breakpoint Block Rule",
+        "section": "layout",
+        "body": "There is exactly one @media (max-width: 768px) block and one @media (max-width: 480px) block. Add to them; never open a third."
+      },
+      {
+        "name": "The Quiet Loop Budget",
+        "section": "components",
+        "body": "Four indefinite loops remain — ticker blink, typewriter cursor, status dots, recording pulse — each marking a genuinely live state. That is the ceiling; a fifth requires retiring one."
+      }
+    ],
+    "dos": [
+      "Do print the transmission on every layer of output — role, provider, exact model, and sources — in the italic deck position. This is the North Star made literal and PRODUCT.md makes it binding.",
+      "Do reach for ink inversion when something needs to read as primary, active, or authoritative (ink fill #0a0a08, paper text #faf8f3).",
+      "Do separate with rules: 1px rgba(10,10,8,0.15) for rows and columns, 3px double rgba(10,10,8,0.7) for hard terminators.",
+      "Do build new grids with gap: 0, one outer rule-heavy border, and shared child borders cleared at the edges.",
+      "Do set every measured value — tokens, latency, ratios, model IDs, dates, file names — in Courier Prime, and every argued claim in Libre Baskerville.",
+      "Do keep uppercase Barlow Condensed at 0.04em tracking or wider, weight 700+, and 13px or smaller.",
+      "Do keep the \"not a fatwa\" disclaimer and citation apparatus in visible, unstyled-down type. PRODUCT.md forbids burying them, and this system has no \"de-emphasized\" tier below Ink 4 for them to fall into.",
+      "Do preserve the RTL and Naskh layers when editing layout rules, even though English is the only committed language today.",
+      "Do give every new control a real <button>, a :focus-visible ring, and a 44px touch floor. A <div onclick> is not a control.",
+      "Do escape model output and uploaded filenames before applying markdown formatting, never after.",
+      "Do check which ground a semantic colour will print on and take the matching variant."
+    ],
+    "donts": [
+      "Don't introduce dark surfaces, glow, gradients, rounded-sans UI type, or a stack of floating cards. This system was built as the explicit opposite of that world and the user has confirmed the rejection as binding.",
+      "Don't add a box-shadow for elevation. Use a heavier border, the next tonal paper step, or ink inversion.",
+      "Don't round a rectangle. border-radius: 0 holds everywhere; the 5px language buttons and 3px settings badge are drift to fix, not precedent to follow.",
+      "Don't spend Inquiry Gold on anything but inquiry, or promote a score color (#4ade80, #60a5fa, #fbbf24, #f87171) into a UI accent.",
+      "Don't let Press Red become ambient. It marks the alert, the live state, the kicker, and the hover — not surfaces, not large fills, not decoration.",
+      "Don't set running prose in Barlow Condensed or add a fifth type family.",
+      "Don't add a new indefinite animation. The four that exist are the ceiling for a scholarly, quiet temperament.",
+      "Don't open a third @media (max-width: 768px) block. There is one; add to it.",
+      "Don't style the disclaimer down. It sets in --ink2 at 12px, and it is binding product truth, not fine print.",
+      "Don't hard-code a hex where a token exists."
+    ]
+  }
+}

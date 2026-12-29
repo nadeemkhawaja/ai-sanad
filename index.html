@@ -10,56 +10,60 @@
 <meta name="theme-color" content="#c41230">
 <meta name="description" content="AI-Sanad — AI Reasoning Strategist. Sharpen your thinking with 5-layer AI reasoning.">
 <link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <title>AI-Sanad — Sharpen Your Thinking</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/src/style.css">
-
 </head>
 <body>
 
 <!-- TELEGRAM TOAST -->
-<div class="telegram" id="telegram"></div>
+<div class="telegram" id="telegram" role="status" aria-live="polite"></div>
 
 <!-- MASTHEAD -->
-
 <header class="masthead">
   <div class="masthead-top">
     <div>Est. 2025 &nbsp;·&nbsp; Vol. II &nbsp;·&nbsp; AI-Sanad</div>
     <div class="live-ticker">
       <div class="ticker-dot" aria-hidden="true"></div>
-      <span id="ticker-text" role="status" aria-live="polite">READY TO REASON</span>
+      <span id="ticker-text">READY TO REASON</span>
     </div>
     <div id="masthead-date" style="font-family:var(--mono);font-size:10px;"></div>
   </div>
 
   <div class="masthead-main">
-    <nav class="masthead-nav-left">
-      
-      </nav>
+    <nav class="masthead-nav-left" aria-label="Sections">
+      <button type="button" class="nav-item active" data-tab="debate" aria-current="page" onclick="switchTab('debate')">Reason</button>
+      <button type="button" class="nav-item" data-tab="aia" onclick="switchTab('aia')">Arena</button>
+      <button type="button" class="nav-item" data-tab="live" onclick="switchTab('live')">Live</button>
+      <button type="button" class="nav-item" data-tab="flowchart" onclick="switchTab('flowchart')">Flowchart</button>
+      <button type="button" class="nav-item" data-tab="history" onclick="switchTab('history')">Archive</button>
+    </nav>
 
-    <button type="button" class="masthead-title" onclick="scrollTo(0,0)" aria-label="AI-Sanad — back to top">
-      <img src="/assets/logo-icon.png" alt="" aria-hidden="true" class="masthead-logo">
-      <div class="paper-name">AI-Sanad</div>
-      <div class="paper-tagline" id="masthead-tagline">Hosted by AI Scholar &nbsp;·&nbsp; Sharpen Your Thinking</div>
-      <div id="masthead-models" style="font-family:var(--mono);font-size:10px;margin-top:6px;color:var(--ink3);"></div>
-    </button>
+    <div class="masthead-centre">
+      <button type="button" class="masthead-title" onclick="window.scrollTo(0,0)" aria-label="AI-Sanad — back to top">
+        <img src="/assets/logo-icon.png" alt="" aria-hidden="true" class="masthead-logo">
+        <span class="paper-name">AI-Sanad</span>
+        <span class="paper-tagline">Hosted by AI Scholar &nbsp;·&nbsp; Sharpen Your Thinking</span>
+      </button>
+      <div class="masthead-models" id="masthead-models"></div>
+    </div>
 
-    <nav class="masthead-nav-right">
-      <button class="nav-item" onclick="printPdf()">Print PDF</button>
-      <button class="nav-item" onclick="exportDebate('md')">Export</button>
-      <button class="nav-item" onclick="copyAll()">Copy</button>
-      <button class="nav-item" onclick="clearAll()">Clear</button>
-      <button class="nav-item settings-btn" onclick="openSettings()" title="API Settings" aria-label="API settings">
+    <nav class="masthead-nav-right" aria-label="This record">
+      <button type="button" class="nav-item" onclick="printPdf()">Print PDF</button>
+      <button type="button" class="nav-item" onclick="exportDebate('md')">Export</button>
+      <button type="button" class="nav-item" onclick="copyAll()">Copy</button>
+      <button type="button" class="nav-item" onclick="clearAll()">Clear</button>
+      <button type="button" class="nav-item settings-btn" onclick="openSettings()" title="Model settings" aria-label="Model settings">
         <span aria-hidden="true">⚙</span>
       </button>
     </nav>
   </div>
 </header>
-
-<!-- EDITION BANNER REMOVED -->
 
 <!-- WATERMARK -->
 <img src="/assets/logo-watermark-25.png" alt="" aria-hidden="true" class="page-watermark">
@@ -67,60 +71,54 @@
 <!-- BROADSHEET -->
 <main class="broadsheet">
 
-  <!-- ========== TAB: DEBATE ========== -->
-  <div id="tab-debate">
+  <!-- ========== TAB: REASON ========== -->
+  <div class="tab" id="tab-debate">
 
     <!-- FRONT PAGE -->
     <section class="front-page">
       <div class="front-grid">
         <!-- LEFT: Intro column -->
         <div class="front-col col-rule">
-          <div class="kicker" id="hero-kicker">Meet Your Strategist</div>
-          <h1 class="headline"><span id="hero-headline-text">Sharpen your thinking with</span> <em id="hero-headline-em">AI-Sanad</em></h1>
-          <p class="deck" id="hero-deck">Your AI Reasoning Strategist. AI-Sanad reasons, challenges, questions your logic, fires back in real time, and delivers a verdict that makes you think harder.</p>
-          <div class="byline" id="hero-byline">Hosted by AI Scholar &nbsp;·&nbsp; AI Reasoning Strategist &nbsp;·&nbsp; All Editions</div>
-
+          <div class="kicker">Meet Your Strategist</div>
+          <h1 class="headline">Sharpen your thinking with <em>AI-Sanad</em></h1>
+          <p class="deck">Your AI Reasoning Strategist. AI-Sanad reasons, challenges, questions your logic, fires back in real time, and delivers a verdict that makes you think harder.</p>
+          <div class="byline">Hosted by AI Scholar &nbsp;·&nbsp; AI Reasoning Strategist &nbsp;·&nbsp; All Editions</div>
         </div>
-
-        
 
         <!-- CENTRE: Domain selector + topics -->
         <div class="col-divider"></div>
         <div class="front-col col-rule">
-          <div class="kicker" id="cat-kicker">Select Topic &mdash; Quran</div>
+          <div class="kicker" id="cat-kicker">Select Topic</div>
 
           <!-- LEVEL 1: Category strip -->
           <div class="cat-strip" id="cat-strip"></div>
 
-          <!-- LEVEL 2: Topic grid — renders for active category -->
+          <!-- LEVEL 2: Sub-categories and topic cards of the active category -->
           <div class="topic-grid" id="topic-grid"></div>
+          <div class="source-footnote" id="source-footnote"></div>
 
           <div class="custom-row">
             <label class="visually-hidden" for="custom-in">Ask your own question</label>
-            <input class="custom-in" id="custom-in" placeholder="Ask your own Question" onkeydown="if(event.key==='Enter')setCustom()">
-            <button class="custom-btn" onclick="setCustom()">Enter</button>
+            <input class="custom-in" id="custom-in" maxlength="300" placeholder="Ask your own Question" onkeydown="if(event.key==='Enter')setCustom()">
+            <button type="button" class="custom-btn" onclick="setCustom()">Enter</button>
           </div>
         </div>
-
-        
-
-
       </div>
     </section>
 
     <!-- CONFIGURATION -->
     <div class="config-block">
       <div class="config-header">
-        <span id="cfg-header-label">Configure Your Argument</span>
+        <span>Configure Your Argument</span>
         <span style="font-family:var(--mono);font-size:9px;opacity:.6;">Section 02</span>
       </div>
       <div class="config-inner">
-        <div>
-          <label class="cf-label" id="cf-position-label" for="sel-pos">Your Position</label>
-          <select id="sel-pos"><option value="">— Select side —</option></select>
+        <div class="cf-wide">
+          <label class="cf-label" for="sel-pos">Your Position</label>
+          <select id="sel-pos"><option value="">— Select a topic first —</option></select>
         </div>
         <div>
-          <label class="cf-label" id="cf-persona-label" for="sel-persona">Persona</label>
+          <label class="cf-label" for="sel-persona">Persona</label>
           <select id="sel-persona">
             <option value="Islamic Scholar">Islamic Scholar</option>
             <option value="Historian">Historian</option>
@@ -129,7 +127,7 @@
           </select>
         </div>
         <div>
-          <label class="cf-label" id="cf-depth-label" for="sel-depth">Argument Depth</label>
+          <label class="cf-label" for="sel-depth">Argument Depth</label>
           <select id="sel-depth">
             <option value="10-20">Compact — 10–20 words</option>
             <option value="20-50" selected>Brief — 20–50 words</option>
@@ -138,61 +136,71 @@
           </select>
         </div>
         <div>
-          <label class="cf-label" id="cf-source-label" for="sel-source-quick">Knowledge Source</label>
-          <select id="sel-source-quick" onchange="S.source=this.value"></select>
+          <label class="cf-label" for="sel-source-quick">Knowledge Source</label>
+          <select id="sel-source-quick"></select>
         </div>
       </div>
 
       <div class="tone-row" role="group" aria-labelledby="tone-label">
         <span class="tone-label" id="tone-label">Tone —</span>
-        <button class="tone-pill sel" aria-pressed="true" data-tone="simple, plain English — short sentences, everyday words, and explain any Arabic or technical term in brackets the first time it appears">Plain English</button>
-        <button class="tone-pill" aria-pressed="false" data-tone="balanced and measured">Balanced</button>
-        <button class="tone-pill" aria-pressed="false" data-tone="formal and academic">Formal</button>
+        <button type="button" class="tone-pill sel" aria-pressed="true" data-tone="simple, plain English — short sentences, everyday words, and explain any Arabic or technical term in brackets the first time it appears">Plain English</button>
+        <button type="button" class="tone-pill" aria-pressed="false" data-tone="balanced and measured">Balanced</button>
+        <button type="button" class="tone-pill" aria-pressed="false" data-tone="formal and academic">Formal</button>
+      </div>
+
+      <div class="toggles-row" role="group" aria-label="Optional steps">
+        <button type="button" class="toggle-item" id="tog-fallacy" aria-pressed="true" onclick="toggleFeature('fallacy')">
+          <span class="toggle-box" aria-hidden="true"></span>
+          <span class="toggle-text">Fallacy Scan</span>
+        </button>
+        <button type="button" class="toggle-item" id="tog-socratic" aria-pressed="false" onclick="toggleFeature('socratic')">
+          <span class="toggle-box" aria-hidden="true"></span>
+          <span class="toggle-text">Socratic Drill</span>
+        </button>
       </div>
     </div>
 
-
-
-    <!-- Kokoro removed -->
-
     <!-- REFERENCE DOCUMENT UPLOAD -->
-    <div class="accordion" style="margin-bottom:1rem;">
+    <div class="accordion">
       <button type="button" class="acc-head" onclick="toggleAcc('refdoc')"
               id="refdoc-toggle" aria-expanded="false" aria-controls="refdoc-body">
         <span class="acc-head-left">
-          <span aria-hidden="true">📎</span> Reference Documents — Upload files for ingestion
+          <span aria-hidden="true">📎</span> Reference Documents
           <span class="acc-badge" id="refdoc-badge">NONE</span>
         </span>
         <span class="acc-arrow" id="refdoc-arrow" aria-hidden="true">▼</span>
       </button>
       <div class="acc-body" id="refdoc-body">
-        <div style="margin-bottom:10px;font-family:var(--mono);font-size:10px;color:var(--ink3);line-height:1.7;">
-          Upload multiple text/PDF files to ingest into the reasoning engine.
-          The combined text will be injected as context into all reasoning layers.<br>
-          <strong>Note:</strong> For PDFs, save as plain text first, or paste content directly in the custom topic box.
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <p class="notice">
+          Add PDF, Markdown or text files, up to 10 MB each. The passages that match your question are
+          quoted to every layer, next to the verses and hadith. A scanned PDF is only pictures, so it has no text to use.
+        </p>
+        <div class="upload-row">
           <!-- The input is visually hidden but still in the tab order; display:none
                would have taken it out entirely, leaving upload mouse-only. -->
           <label class="file-label" for="ref-doc-input">Choose Files</label>
-          <input class="visually-hidden" type="file" id="ref-doc-input" accept=".txt,.md,.pdf,.doc,.docx" multiple onchange="handleRefDocUpload(this)">
-          <span id="ref-doc-name" role="status" aria-live="polite" style="font-family:var(--mono);font-size:10px;color:var(--ink3);">No files loaded</span>
-          <button id="ref-doc-clear" onclick="clearRefDoc()" style="display:none;padding:6px 10px;background:var(--paper2);border:1px solid var(--rule-heavy);cursor:pointer;font-family:var(--cond);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--red);">Remove All</button>
+          <input class="visually-hidden" type="file" id="ref-doc-input" accept=".pdf,.md,.txt" multiple onchange="handleRefDocUpload(this)">
+          <span class="notice" id="ref-doc-name" role="status" aria-live="polite">No files added this session</span>
+          <button type="button" class="art-btn" id="ref-doc-clear" onclick="clearRefDoc()" hidden>Remove These Files</button>
         </div>
-        <div style="margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--ink4);">Max ~1 MB total plain text · Files never leave your device</div>
+        <p class="notice upload-errors" id="ref-doc-errors" role="alert"></p>
+        <p class="notice">
+          When you run AI-Sanad yourself, files stay in its data/uploads folder and later runs search them too.
+          Matching passages are sent to the models that are asked, and the free-tier models run in the cloud.
+        </p>
       </div>
     </div>
 
     <!-- FALLACY ALERT -->
     <div class="fallacy-alert" id="fallacy-alert">
-      <div class="fallacy-alert-head">⚠ Logical Fallacy Alert — Review Before Arguing</div>
+      <div class="fallacy-alert-head">⚠ Logical Fallacy Alert — How the Question Is Framed</div>
       <div class="fallacy-alert-body" id="fallacy-items"></div>
     </div>
 
     <!-- PRESS BUTTON -->
-    <button class="press-btn" id="press-btn" onclick="runPipeline()">
+    <button type="button" class="press-btn" id="press-btn" onclick="runPipeline()">
       <span>⊕ Run 5-Layer Reasoning Engine</span>
-      <span class="press-subtext" id="run-btn-sub">AI Scholar will argue · question · counter · critique · deliver verdict</span>
+      <span class="press-subtext" id="run-btn-sub">AI Scholar will argue · question · counter · critique · weigh both sides</span>
     </button>
 
     <!-- TELEMETRY -->
@@ -206,7 +214,9 @@
 
     <!-- TYPEWRITER PROGRESS -->
     <div class="typewriter-progress" id="tw-progress">
-      <span id="tw-text">Composing...</span> <span class="press-cursor"></span>
+      <span id="tw-text" role="status" aria-live="polite">Composing...</span>
+      <span class="press-cursor" aria-hidden="true"></span>
+      <button type="button" class="art-btn" onclick="stopRun()">Stop</button>
     </div>
 
     <!-- PRINT-ONLY HEADER (hidden on screen, shown via @media print) -->
@@ -219,7 +229,7 @@
     </div>
 
     <!-- PIPELINE -->
-    <section id="pipeline" class="pipeline-section">
+    <section id="pipeline" class="pipeline-section" aria-label="Reasoning layers">
       <div class="pipeline-empty">
         <div class="pipeline-empty-headline">No dispatch in print.</div>
         <div class="pipeline-empty-sub">Configure your reasoning and press Run to begin.</div>
@@ -228,42 +238,43 @@
 
     <!-- SOCRATIC BROADSIDE -->
     <div class="socratic-broadside" id="socratic-broadside">
-      <div class="sb-head">AI SCHOLAR CHALLENGES YOUR LOGIC — Answer before we continue</div>
+      <div class="sb-head">AI Scholar challenges your logic — answer before we continue</div>
       <div class="sb-body" id="socratic-body"></div>
     </div>
 
-    <!-- SCORE + COACH -->
+    <!-- SCORE + COACH + TELEMETRY INSIGHTS -->
     <div id="score-wrap"></div>
     <div id="coach-wrap"></div>
+    <div id="insights-wrap"></div>
 
     <!-- EXPORT -->
     <div class="export-strip" id="export-strip">
       <span class="export-label">Print as:</span>
-      <button class="export-btn" onclick="printPdf()">PDF</button>
-      <button class="export-btn" onclick="exportDebate('md')">Markdown</button>
-      <button class="export-btn" onclick="exportDebate('txt')">Plain Text</button>
-      <button class="export-btn" onclick="exportDebate('json')">JSON</button>
-      <button class="export-btn" onclick="copyAll()">Copy All</button>
-      <button class="export-btn" onclick="shareDebate()">Share Link</button>
+      <button type="button" class="export-btn" onclick="printPdf()">PDF</button>
+      <button type="button" class="export-btn" onclick="exportDebate('md')">Markdown</button>
+      <button type="button" class="export-btn" onclick="exportDebate('txt')">Plain Text</button>
+      <button type="button" class="export-btn" onclick="exportDebate('json')">JSON</button>
+      <button type="button" class="export-btn" onclick="copyAll()">Copy All</button>
+      <button type="button" class="export-btn" onclick="shareDebate()">Share Link</button>
     </div>
 
   </div><!-- /tab-debate -->
 
   <!-- ========== TAB: AI vs AI ARENA ========== -->
-  <div id="tab-aia" style="display:none;">
-    <div class="kicker" style="margin-top:1rem;">Arena — Match Report</div>
-    <h2 class="headline" style="margin-bottom:.5rem;"><span id="arena-headline-text">AI Scholar vs The Opposition</span></h2>
-    <p class="deck" id="arena-deck" style="margin-bottom:1.5rem;">Watch two AI reasoners go head-to-head. AI-Sanad reasons one side; you assign the opponent's persona. An impartial judge delivers the final verdict.</p>
+  <div class="tab" id="tab-aia" hidden>
+    <div class="kicker tab-kicker">Arena — Match Report</div>
+    <h2 class="headline">AI Scholar vs The Opposition</h2>
+    <p class="deck tab-deck">Watch two AI reasoners go head-to-head. AI Scholar argues one side; you choose the opponent's persona. A third, impartial model judges the match.</p>
 
     <div class="config-block">
       <div class="config-header"><span>Arena Configuration</span></div>
       <div class="config-inner">
-        <div>
-          <label class="cf-label" for="aia-topic">Motion (from Reason tab or custom)</label>
-          <select id="aia-topic" style="font-size:12px;"><option value="">— Set topic in Reason tab first —</option></select>
+        <div class="cf-wide">
+          <label class="cf-label" for="aia-topic">Motion (from the Reason tab)</label>
+          <select id="aia-topic"><option value="">— Set topic in Reason tab first —</option></select>
         </div>
-        <div>
-          <label class="cf-label" for="aia-lufia-side">AI-Sanad reasons</label>
+        <div class="cf-wide">
+          <label class="cf-label" for="aia-lufia-side">AI Scholar argues</label>
           <select id="aia-lufia-side"><option value="">— Select position —</option></select>
         </div>
         <div>
@@ -286,21 +297,21 @@
         <div>
           <label class="cf-label" for="aia-depth">Argument depth</label>
           <select id="aia-depth">
-            <option value="10-20">Compact</option>
-            <option value="20-50">Brief</option>
-            <option value="50-100" selected>Standard</option>
-            <option value="100-150">In-depth</option>
+            <option value="10-20">Compact — 10–20 words</option>
+            <option value="20-50">Brief — 20–50 words</option>
+            <option value="50-100" selected>Standard — 50–100 words</option>
+            <option value="100-150">In-depth — 100–150 words</option>
           </select>
         </div>
       </div>
     </div>
 
-    <button class="match-run-btn" id="aia-btn" onclick="runAIA()">⊕ Start Arena Match</button>
+    <button type="button" class="match-run-btn" id="aia-btn" onclick="runAIA()">⊕ Start Arena Match</button>
 
     <div class="match-report">
       <div class="match-banner">
         <div class="match-title">The Argument Record — Arena Edition</div>
-        <div class="match-round-label" id="aia-round-label">Not started</div>
+        <div class="match-round-label" id="aia-round-label" role="status" aria-live="polite">Not started</div>
       </div>
       <div class="match-combatants">
         <div class="match-fighter">
@@ -308,65 +319,65 @@
           <div class="mf-role" id="aia-lufia-role">AI Reasoning Host</div>
         </div>
         <div class="match-vs">vs</div>
-        <div class="match-fighter" style="border-left:1px solid var(--rule-heavy);">
+        <div class="match-fighter">
           <div class="mf-name" id="aia-opp-name">Opponent</div>
           <div class="mf-role" id="aia-opp-role">AI Reasoner</div>
         </div>
       </div>
-      <div class="match-transcript" id="aia-transcript">
+      <div class="match-transcript" id="aia-transcript" tabindex="0" role="region" aria-label="Arena transcript">
         <div class="match-empty">No exchanges yet. Press Start to open the floor.</div>
       </div>
-      <div class="match-round-dots" id="aia-dots">
-        <span style="font-family:var(--mono);font-size:9px;color:var(--ink4);text-transform:uppercase;letter-spacing:.1em;">Rounds:</span>
-      </div>
+      <div class="match-round-dots" id="aia-dots"><span class="dots-label">Rounds:</span></div>
     </div>
 
     <div id="aia-verdict"></div>
   </div>
 
   <!-- ========== TAB: LIVE DEBATE ========== -->
-  <div id="tab-live" style="display:none;">
-    <div class="kicker" style="margin-top:1rem;">Live Edition</div>
-    <h2 class="headline" style="margin-bottom:.5rem;"><span id="live-headline-text">Reason with AI-Sanad live</span></h2>
-    <p class="deck" id="live-deck" style="margin-bottom:1.5rem;">Speak your arguments. AI Scholar listens, sharpens her counter in real time, and fires back. Your microphone vs her reasoning.</p>
+  <div class="tab" id="tab-live" hidden>
+    <div class="kicker tab-kicker">Live Edition</div>
+    <h2 class="headline">Reason with AI-Sanad live</h2>
+    <p class="deck tab-deck">Speak or type your arguments. AI Scholar takes the opposite side, answers each one and reads the answer aloud. End the debate for a verdict.</p>
 
     <div class="broadcast-booth">
       <div class="booth-tape">
         <div class="booth-tape-live">
-          <div class="ticker-dot"></div>
-          <span>ON AIR</span>
+          <div class="ticker-dot" aria-hidden="true"></div>
+          <span id="live-air">OFF AIR</span>
         </div>
         <span>AI Scholar · Live Broadcast</span>
-        <span style="margin-left:auto;opacity:.7;font-size:9px;" id="live-air-time"></span>
       </div>
 
       <div class="booth-host">
         <div class="host-nameplate">
           <div class="hn-name">AI Scholar</div>
           <div class="hn-title">AI Strategist</div>
-
         </div>
 
         <div class="host-speech">
           <div class="host-status">
-            <div class="host-status-dot idle" id="host-dot"></div>
-            <span id="host-status-txt" style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);">Awaiting broadcast</span>
+            <div class="host-status-dot idle" id="host-dot" aria-hidden="true"></div>
+            <span id="host-status-txt" role="status" aria-live="polite">Awaiting broadcast</span>
           </div>
           <div class="host-text" id="host-text">AI Scholar is ready. Set your topic and position in the Reason tab, then open the floor below.</div>
         </div>
       </div>
 
+      <div class="live-paper" id="live-paper" tabindex="0" role="region" aria-label="Live debate transcript">
+        <div class="empty-note">NO TRANSCRIPT YET</div>
+      </div>
 
-
-      <div class="live-paper" id="live-paper">
-        <div style="padding:2rem;text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink4);letter-spacing:.06em;">NO TRANSCRIPT YET</div>
+      <div class="custom-row live-typed">
+        <label class="visually-hidden" for="live-in">Type your argument</label>
+        <input class="custom-in" id="live-in" maxlength="1500" placeholder="Type your argument, or use the microphone" onkeydown="if(event.key==='Enter')sendTyped()" disabled>
+        <button type="button" class="custom-btn" id="live-send" onclick="sendTyped()" disabled>Send</button>
       </div>
 
       <div class="live-controls">
-        <button class="live-ctrl-btn primary" id="live-start" onclick="startLive()">Open Floor</button>
-        <button class="live-ctrl-btn" id="live-mic" onclick="toggleMic()" disabled>Mic — Hold to speak</button>
+        <button type="button" class="live-ctrl-btn primary" id="live-start" onclick="startLive()">Open Floor</button>
+        <button type="button" class="live-ctrl-btn" id="live-mic" onclick="toggleMic()" disabled>Mic — click to speak</button>
         <span class="round-counter">Round <span id="live-rnd">0</span></span>
-        <button class="live-ctrl-btn danger" id="live-end" onclick="endLive()" disabled style="margin-left:auto;">End &amp; Judge</button>
+        <button type="button" class="live-ctrl-btn danger" id="live-end" onclick="endLive()" disabled>End &amp; Judge</button>
       </div>
     </div>
 
@@ -374,324 +385,244 @@
   </div>
 
   <!-- ========== TAB: FLOWCHART ========== -->
-  <div id="tab-flowchart" style="display:none;">
-    <div class="kicker" style="margin-top:1rem;">System Architecture</div>
-    <h2 class="headline" style="margin-bottom:.4rem;">AI-Sanad <em>Reasoning Pipeline</em></h2>
-    <p class="deck" style="margin-bottom:1.5rem;">Multi-layer AI reasoning system using the SCIPAB framework. Each layer receives all prior layers as chained context. Telemetry is captured at every node.</p>
+  <div class="tab" id="tab-flowchart" hidden>
+    <div class="kicker tab-kicker">System Architecture</div>
+    <h2 class="headline">AI-Sanad <em>Reasoning Pipeline</em></h2>
+    <p class="deck tab-deck">Five reasoning layers in the SCIPAB framework. Every layer gets the same verses, hadith and document passages, and the answers of the layers it builds on. Telemetry is captured at every model call.</p>
 
-    <svg width="100%" viewBox="0 0 680 920" xmlns="http://www.w3.org/2000/svg" style="display:block;margin-bottom:1.5rem;max-width:700px;">
-      <defs>
-        <marker id="fc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </marker>
-      </defs>
+    <!-- Redraw rather than nudge: boxes are 52 high, 78 apart, centred on x=216. -->
+    <div class="flow">
+      <svg viewBox="0 0 480 906" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The reasoning pipeline, from your question through Layers 0 to 5 to the score card, coaching notes and export. The table below lists the steps.">
+        <defs>
+          <marker id="fc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/>
+          </marker>
+        </defs>
+        <g class="c-gray">
+          <rect x="56" y="16" width="320" height="52"/>
+          <text class="th" x="216" y="37">Your question</text>
+          <text class="ts" x="216" y="54">Topic · Position · Persona · Tone · Depth</text>
+        </g>
+        <line class="c-gray" x1="216" y1="68" x2="216" y2="94" marker-end="url(#fc-arrow)"/>
+        <g class="c-red">
+          <rect x="56" y="94" width="320" height="52"/>
+          <text class="th" x="216" y="115">Layer 0 — Fallacy scan</text>
+          <text class="ts" x="216" y="132">S — Situation · Flaws in the question itself</text>
+          <line class="link" x1="376" y1="120" x2="390" y2="120"/>
+          <rect class="tag" x="390" y="110" width="80" height="20"/>
+          <text class="ts" x="430" y="120">telemetry</text>
+          <text class="th" x="18" y="120">S</text>
+        </g>
+        <line class="c-gray" x1="216" y1="146" x2="216" y2="172" marker-end="url(#fc-arrow)"/>
+        <g class="c-gray">
+          <rect x="56" y="172" width="320" height="52"/>
+          <text class="th" x="216" y="193">Evidence search</text>
+          <text class="ts" x="216" y="210">Quran · Hadith · Your documents</text>
+        </g>
+        <line class="c-gray" x1="216" y1="224" x2="216" y2="250" marker-end="url(#fc-arrow)"/>
+        <g class="c-gray">
+          <rect x="56" y="250" width="320" height="52"/>
+          <text class="th" x="216" y="271">Layer 1 — Context analysis</text>
+          <text class="ts" x="216" y="288">S — Situation · Map the debate, take no side</text>
+          <line class="link" x1="376" y1="276" x2="390" y2="276"/>
+          <rect class="tag" x="390" y="266" width="80" height="20"/>
+          <text class="ts" x="430" y="276">telemetry</text>
+          <text class="th" x="18" y="276">S</text>
+        </g>
+        <line class="c-gray" x1="216" y1="302" x2="216" y2="328" marker-end="url(#fc-arrow)"/>
+        <g class="c-red">
+          <rect x="56" y="328" width="320" height="52"/>
+          <text class="th" x="216" y="349">Layer 2 — Argument builder</text>
+          <text class="ts" x="216" y="366">C — Complication · 3 evidence-backed arguments</text>
+          <line class="link" x1="376" y1="354" x2="390" y2="354"/>
+          <rect class="tag" x="390" y="344" width="80" height="20"/>
+          <text class="ts" x="430" y="354">telemetry</text>
+          <text class="th" x="18" y="354">C</text>
+        </g>
+        <line class="c-gray" x1="216" y1="380" x2="216" y2="406" marker-end="url(#fc-arrow)"/>
+        <g class="c-gold">
+          <rect class="tag dashed" x="112" y="406" width="208" height="28"/>
+          <text class="ts" x="216" y="420">Optional: Socratic drill</text>
+        </g>
+        <line class="c-gray" x1="216" y1="434" x2="216" y2="460" marker-end="url(#fc-arrow)"/>
+        <g class="c-gray">
+          <rect x="56" y="460" width="320" height="52"/>
+          <text class="th" x="216" y="481">Layer 3 — Counter-argument</text>
+          <text class="ts" x="216" y="498">I — Implication · The strongest opposition</text>
+          <line class="link" x1="376" y1="486" x2="390" y2="486"/>
+          <rect class="tag" x="390" y="476" width="80" height="20"/>
+          <text class="ts" x="430" y="486">telemetry</text>
+          <text class="th" x="18" y="486">I</text>
+        </g>
+        <line class="c-gray" x1="216" y1="512" x2="216" y2="538" marker-end="url(#fc-arrow)"/>
+        <g class="c-gold">
+          <rect x="56" y="538" width="320" height="52"/>
+          <text class="th" x="216" y="559">Layer 4 — Self-critique</text>
+          <text class="ts" x="216" y="576">P — Position · Honest audit of Layer 2</text>
+          <line class="link" x1="376" y1="564" x2="390" y2="564"/>
+          <rect class="tag" x="390" y="554" width="80" height="20"/>
+          <text class="ts" x="430" y="564">telemetry</text>
+          <text class="th" x="18" y="564">P</text>
+        </g>
+        <line class="c-gray" x1="216" y1="590" x2="216" y2="616" marker-end="url(#fc-arrow)"/>
+        <g class="c-ink">
+          <rect x="56" y="616" width="320" height="52"/>
+          <text class="th" x="216" y="637">Layer 5 — Final strategy &amp; verdict</text>
+          <text class="ts" x="216" y="654">A — Action · B — Benefit · When each side wins</text>
+          <line class="link" x1="376" y1="642" x2="390" y2="642"/>
+          <rect class="tag" x="390" y="632" width="80" height="20"/>
+          <text class="ts" x="430" y="642">telemetry</text>
+          <text class="th" x="18" y="642">A+B</text>
+        </g>
+        <line class="c-gray" x1="136" y1="668" x2="136" y2="694" marker-end="url(#fc-arrow)"/>
+        <line class="c-gray" x1="296" y1="668" x2="296" y2="694" marker-end="url(#fc-arrow)"/>
+        <g class="c-gray">
+          <rect x="56" y="694" width="150" height="40"/>
+          <text class="th" x="131" y="714">Score card</text>
+        </g>
+        <g class="c-gray">
+          <rect x="226" y="694" width="150" height="40"/>
+          <text class="th" x="301" y="714">Coaching notes</text>
+        </g>
+        <line class="c-gray" x1="136" y1="734" x2="136" y2="760" marker-end="url(#fc-arrow)"/>
+        <line class="c-gray" x1="296" y1="734" x2="296" y2="760" marker-end="url(#fc-arrow)"/>
+        <g class="c-gray">
+          <rect x="56" y="760" width="320" height="52"/>
+          <text class="th" x="216" y="781">Telemetry insights</text>
+          <text class="ts" x="216" y="798">Req. 5 · What was slow, cut off or missing</text>
+        </g>
+        <line class="c-gray" x1="216" y1="812" x2="216" y2="838" marker-end="url(#fc-arrow)"/>
+        <g class="c-gray">
+          <rect x="56" y="838" width="320" height="52"/>
+          <text class="th" x="216" y="859">Archive &amp; export</text>
+          <text class="ts" x="216" y="876">PDF · Markdown · Text · JSON · Copy · Share link</text>
+        </g>
+        <line class="c-rule" x1="38" y1="94" x2="38" y2="668"/>
+      </svg>
+    </div>
 
-      <!-- USER INPUT -->
-      <g class="c-gray">
-        <rect x="220" y="20" width="240" height="52" rx="4" stroke-width="0.5"/>
-        <text class="th" x="340" y="42" text-anchor="middle" dominant-baseline="central">User input</text>
-        <text class="ts" x="340" y="60" text-anchor="middle" dominant-baseline="central">Topic · Position · Persona · Depth</text>
-      </g>
-      <line x1="340" y1="72" x2="340" y2="105" stroke="#888780" stroke-width="1" marker-end="url(#fc-arrow)" fill="none"/>
-
-      <!-- L0 FALLACY -->
-      <g class="c-amber">
-        <rect x="200" y="105" width="280" height="56" rx="4" stroke-width="0.5"/>
-        <text class="th" x="340" y="126" text-anchor="middle" dominant-baseline="central">Layer 0 — Fallacy scan</text>
-        <text class="ts" x="340" y="144" text-anchor="middle" dominant-baseline="central">S — Situation · Detect logical fallacies in topic framing</text>
-      </g>
-      <!-- Telemetry badge L0 -->
-      <rect x="504" y="112" width="80" height="20" rx="3" fill="none" stroke="#BA7517" stroke-width="0.5"/>
-      <text class="ts" x="544" y="122" text-anchor="middle" dominant-baseline="central" fill="#BA7517">telemetry</text>
-      <line x1="480" y1="133" x2="502" y2="133" stroke="#BA7517" stroke-width="0.5" stroke-dasharray="3 2" fill="none"/>
-
-      <line x1="340" y1="161" x2="340" y2="192" stroke="#888780" stroke-width="1" marker-end="url(#fc-arrow)" fill="none"/>
-
-      <!-- L1 CONTEXT -->
-      <g class="c-gray">
-        <rect x="180" y="192" width="320" height="56" rx="4" stroke-width="0.5"/>
-        <text class="th" x="340" y="213" text-anchor="middle" dominant-baseline="central">Layer 1 — Context analysis</text>
-        <text class="ts" x="340" y="231" text-anchor="middle" dominant-baseline="central">S — Situation · Map the full reasoning landscape</text>
-      </g>
-      <rect x="514" y="199" width="80" height="20" rx="3" fill="none" stroke="#5F5E5A" stroke-width="0.5"/>
-      <text class="ts" x="554" y="209" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">telemetry</text>
-      <line x1="500" y1="220" x2="512" y2="220" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 2" fill="none"/>
-
-      <line x1="340" y1="248" x2="340" y2="278" stroke="#888780" stroke-width="1" marker-end="url(#fc-arrow)" fill="none"/>
-
-      <!-- L2 ARGS -->
-      <g class="c-teal">
-        <rect x="180" y="278" width="320" height="56" rx="4" stroke-width="0.5"/>
-        <text class="th" x="340" y="299" text-anchor="middle" dominant-baseline="central">Layer 2 — Argument builder</text>
-        <text class="ts" x="340" y="317" text-anchor="middle" dominant-baseline="central">C — Complication · 3 evidence-backed arguments</text>
-      </g>
-      <rect x="514" y="285" width="80" height="20" rx="3" fill="none" stroke="#0F6E56" stroke-width="0.5"/>
-      <text class="ts" x="554" y="295" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">telemetry</text>
-      <line x1="500" y1="306" x2="512" y2="306" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="3 2" fill="none"/>
-
-      <!-- Optional Socratic branch -->
-      <line x1="340" y1="334" x2="340" y2="358" stroke="#888780" stroke-width="1" fill="none"/>
-      <rect x="244" y="358" width="192" height="28" rx="4" fill="none" stroke="#BA7517" stroke-width="0.5" stroke-dasharray="4 3"/>
-      <text class="ts" x="340" y="372" text-anchor="middle" dominant-baseline="central" fill="#BA7517">Optional: Socratic drilling</text>
-      <line x1="340" y1="386" x2="340" y2="408" stroke="#888780" stroke-width="1" marker-end="url(#fc-arrow)" fill="none"/>
-
-      <!-- L3 COUNTER -->
-      <g class="c-coral">
-        <rect x="180" y="408" width="320" height="56" rx="4" stroke-width="0.5"/>
-        <text class="th" x="340" y="429" text-anchor="middle" dominant-baseline="central">Layer 3 — Counter-argument</text>
-        <text class="ts" x="340" y="447" text-anchor="middle" dominant-baseline="central">I — Implication · Steel-man the opposition</text>
-      </g>
-      <rect x="514" y="415" width="80" height="20" rx="3" fill="none" stroke="#993C1D" stroke-width="0.5"/>
-      <text class="ts" x="554" y="425" text-anchor="middle" dominant-baseline="central" fill="#993C1D">telemetry</text>
-      <line x1="500" y1="436" x2="512" y2="436" stroke="#993C1D" stroke-width="0.5" stroke-dasharray="3 2" fill="none"/>
-
-      <line x1="340" y1="464" x2="340" y2="494" stroke="#888780" stroke-width="1" marker-end="url(#fc-arrow)" fill="none"/>
-
-      <!-- L4 CRITIQUE -->
-      <g class="c-amber">
-        <rect x="180" y="494" width="320" height="56" rx="4" stroke-width="0.5"/>
-        <text class="th" x="340" y="515" text-anchor="middle" dominant-baseline="central">Layer 4 — Self-critique</text>
-        <text class="ts" x="340" y="533" text-anchor="middle" dominant-baseline="central">P — Position · Honest audit of Layer 2 weaknesses</text>
-      </g>
-      <rect x="514" y="501" width="80" height="20" rx="3" fill="none" stroke="#854F0B" stroke-width="0.5"/>
-      <text class="ts" x="554" y="511" text-anchor="middle" dominant-baseline="central" fill="#854F0B">telemetry</text>
-      <line x1="500" y1="522" x2="512" y2="522" stroke="#854F0B" stroke-width="0.5" stroke-dasharray="3 2" fill="none"/>
-
-      <line x1="340" y1="550" x2="340" y2="580" stroke="#888780" stroke-width="1" marker-end="url(#fc-arrow)" fill="none"/>
-
-      <!-- L5 VERDICT -->
-      <g class="c-purple">
-        <rect x="160" y="580" width="360" height="56" rx="4" stroke-width="1"/>
-        <text class="th" x="340" y="601" text-anchor="middle" dominant-baseline="central">Layer 5 — Final strategy &amp; verdict</text>
-        <text class="ts" x="340" y="619" text-anchor="middle" dominant-baseline="central">A — Action · B — Benefit · AI Scholar's ruling</text>
-      </g>
-      <rect x="534" y="587" width="80" height="20" rx="3" fill="none" stroke="#534AB7" stroke-width="0.5"/>
-      <text class="ts" x="574" y="597" text-anchor="middle" dominant-baseline="central" fill="#534AB7">telemetry</text>
-      <line x1="520" y1="608" x2="532" y2="608" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="3 2" fill="none"/>
-
-      <line x1="280" y1="636" x2="280" y2="666" stroke="#888780" stroke-width="1" marker-end="url(#fc-arrow)" fill="none"/>
-      <line x1="400" y1="636" x2="400" y2="666" stroke="#888780" stroke-width="1" marker-end="url(#fc-arrow)" fill="none"/>
-
-      <!-- SCORE + COACH -->
-      <g class="c-blue">
-        <rect x="160" y="666" width="150" height="44" rx="4" stroke-width="0.5"/>
-        <text class="th" x="235" y="688" text-anchor="middle" dominant-baseline="central">Score card</text>
-      </g>
-      <g class="c-blue">
-        <rect x="330" y="666" width="150" height="44" rx="4" stroke-width="0.5"/>
-        <text class="th" x="405" y="688" text-anchor="middle" dominant-baseline="central">Coach feedback</text>
-      </g>
-
-      <line x1="280" y1="710" x2="340" y2="740" stroke="#888780" stroke-width="1" fill="none"/>
-      <line x1="405" y1="710" x2="340" y2="740" stroke="#888780" stroke-width="1" marker-end="url(#fc-arrow)" fill="none"/>
-
-      <!-- TELEMETRY OPTIMIZATION -->
-      <g class="c-green">
-        <rect x="200" y="740" width="280" height="56" rx="4" stroke-width="0.5"/>
-        <text class="th" x="340" y="761" text-anchor="middle" dominant-baseline="central">Telemetry optimization</text>
-        <text class="ts" x="340" y="779" text-anchor="middle" dominant-baseline="central">Req. 5 · Efficiency + latency analysis + fix</text>
-      </g>
-
-      <line x1="340" y1="796" x2="340" y2="826" stroke="#888780" stroke-width="1" marker-end="url(#fc-arrow)" fill="none"/>
-
-      <!-- OUTPUT -->
-      <g class="c-gray">
-        <rect x="200" y="826" width="280" height="52" rx="4" stroke-width="0.5"/>
-        <text class="th" x="340" y="847" text-anchor="middle" dominant-baseline="central">Output &amp; export</text>
-        <text class="ts" x="340" y="865" text-anchor="middle" dominant-baseline="central">MD · TXT · JSON · Share link · Read aloud</text>
-      </g>
-
-      <!-- Left margin SCIPAB legend -->
-      <text class="ts" x="30" y="133" text-anchor="middle" dominant-baseline="central" fill="#854F0B">P</text>
-      <text class="ts" x="30" y="220" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">P</text>
-      <text class="ts" x="30" y="306" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">S</text>
-      <text class="ts" x="30" y="436" text-anchor="middle" dominant-baseline="central" fill="#993C1D">I</text>
-      <text class="ts" x="30" y="522" text-anchor="middle" dominant-baseline="central" fill="#854F0B">P</text>
-      <text class="ts" x="30" y="608" text-anchor="middle" dominant-baseline="central" fill="#534AB7">A+B</text>
-      <line x1="44" y1="105" x2="44" y2="636" stroke="#e8e4dc" stroke-width="1.5" fill="none"/>
-      <text class="ts" x="8" y="380" text-anchor="middle" dominant-baseline="central" fill="#9a9a8e" transform="rotate(-90,8,380)">SCIPAB</text>
-    </svg>
-
-    <!-- SCIPAB Legend table -->
-    <div style="border:1px solid var(--rule-heavy);margin-bottom:1.5rem;">
-      <div style="background:var(--ink);color:var(--paper);padding:7px 14px;font-family:var(--cond);font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;">SCIPAB Framework — Layer Mapping</div>
-      <table style="width:100%;border-collapse:collapse;font-family:var(--body);font-size:13px;">
-        <tr style="border-bottom:1px solid var(--rule);">
-          <td style="padding:9px 14px;font-weight:700;font-family:var(--cond);color:var(--gold);width:50px;">S</td>
-          <td style="padding:9px 14px;font-weight:700;">Situation</td>
-          <td style="padding:9px 14px;color:var(--ink3);">L0 Fallacy scan + L1 Context analysis — define and map the problem space</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--rule);">
-          <td style="padding:9px 14px;font-weight:700;font-family:var(--cond);color:var(--gold);">C</td>
-          <td style="padding:9px 14px;font-weight:700;">Complication</td>
-          <td style="padding:9px 14px;color:var(--ink3);">L2 Argument builder — propose the strongest evidence-backed solution</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--rule);">
-          <td style="padding:9px 14px;font-weight:700;font-family:var(--cond);color:var(--gold);">I</td>
-          <td style="padding:9px 14px;font-weight:700;">Implication</td>
-          <td style="padding:9px 14px;color:var(--ink3);">L3 Counter-argument — test the solution against real opposition</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--rule);">
-          <td style="padding:9px 14px;font-weight:700;font-family:var(--cond);color:var(--gold);">P</td>
-          <td style="padding:9px 14px;font-weight:700;">Position</td>
-          <td style="padding:9px 14px;color:var(--ink3);">L4 Self-critique — audit weaknesses, validate the argument honestly</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--rule);">
-          <td style="padding:9px 14px;font-weight:700;font-family:var(--cond);color:var(--gold);">A</td>
-          <td style="padding:9px 14px;font-weight:700;">Action</td>
-          <td style="padding:9px 14px;color:var(--ink3);">L5 Final verdict — AI Scholar delivers definitive strategy and ruling</td>
-        </tr>
-        <tr>
-          <td style="padding:9px 14px;font-weight:700;font-family:var(--cond);color:var(--gold);">B</td>
-          <td style="padding:9px 14px;font-weight:700;">Benefit</td>
-          <td style="padding:9px 14px;color:var(--ink3);">Score card + coaching — measurable improvement for the reasoner</td>
-        </tr>
+    <!-- SCIPAB legend -->
+    <div class="spec">
+      <div class="spec-head">SCIPAB Framework — Layer Mapping</div>
+      <table class="spec-table">
+        <tr><th scope="row">S</th><td>Situation</td><td>L0 Fallacy scan + L1 Context analysis — define and map the problem space</td></tr>
+        <tr><th scope="row">C</th><td>Complication</td><td>L2 Argument builder — build the strongest evidence-backed case for your position</td></tr>
+        <tr><th scope="row">I</th><td>Implication</td><td>L3 Counter-argument — test that case against real opposition</td></tr>
+        <tr><th scope="row">P</th><td>Position</td><td>L4 Self-critique — audit the weaknesses honestly</td></tr>
+        <tr><th scope="row">A</th><td>Action</td><td>L5 Final strategy &amp; verdict — weigh both sides and say when each one wins</td></tr>
+        <tr><th scope="row">B</th><td>Benefit</td><td>Score card + coaching — measurable improvement for the reasoner</td></tr>
       </table>
     </div>
 
-    <!-- Telemetry spec -->
-    <div style="border:1px solid var(--rule-heavy);margin-bottom:1.5rem;">
-      <div style="background:var(--ink);color:var(--paper);padding:7px 14px;font-family:var(--cond);font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;">Telemetry Captured at Every Layer (Requirement 4)</div>
-      <div style="padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
-        <div style="padding:10px 12px;background:var(--paper2);border-top:3px solid var(--ink);">
-          <div style="font-family:var(--cond);font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Per layer</div>
-          <div style="font-family:var(--body);font-size:12px;font-style:italic;color:var(--ink2);line-height:1.7;">Input tokens · Output tokens · Latency (s) · Efficiency ratio (out÷in)</div>
+    <!-- Which model answers what -->
+    <div class="spec">
+      <div class="spec-head">Three Independent Model Groups</div>
+      <table class="spec-table">
+        <tr><th scope="row">1</th><td>Primary</td><td>Layers 0, 2 and 5, the score card and the coach. Your local model if there is one, or the free tier</td></tr>
+        <tr><th scope="row">2</th><td>Secondary</td><td>Layers 1 and 4. The free tier, unless Settings says otherwise</td></tr>
+        <tr><th scope="row">3</th><td>Tertiary</td><td>Layer 3 and the Arena and Live Debate judge. Always the free tier when the server has a key for it</td></tr>
+      </table>
+    </div>
+
+    <!-- Telemetry spec: keep in step with insights() in src/record.js -->
+    <div class="spec">
+      <div class="spec-head">Telemetry Captured at Every Layer (Requirement 4)</div>
+      <div class="spec-grid">
+        <div>
+          <h3>Per layer</h3>
+          <p>Input tokens · Output tokens · Latency (s) · Efficiency ratio (out÷in), in red below 0.6</p>
         </div>
-        <div style="padding:10px 12px;background:var(--paper2);border-top:3px solid var(--ink);">
-          <div style="font-family:var(--cond);font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Aggregate</div>
-          <div style="font-family:var(--body);font-size:12px;font-style:italic;color:var(--ink2);line-height:1.7;">Total input · Total output · Total tokens · Total elapsed · Global efficiency</div>
+        <div>
+          <h3>Aggregate</h3>
+          <p>Total input · Total output · Total tokens · Total elapsed · Global efficiency</p>
         </div>
-        <div style="padding:10px 12px;background:var(--paper2);border-top:3px solid var(--gold);">
-          <div style="font-family:var(--cond);font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;color:var(--gold);">Optimization (Req. 5)</div>
-          <div style="font-family:var(--body);font-size:12px;font-style:italic;color:var(--ink2);line-height:1.7;">If eff &lt;0.6 → recommend depth increase. If total &gt;8000 tokens → recommend concise mode. If latency &gt;60s → flag slow layer.</div>
+        <div>
+          <h3>Optimization (Req. 5)</h3>
+          <p>Flags a layer that failed or was cut off, a model that answered for two groups, a run over 60s, a layer that read over 6,000 tokens, and a run below 0.6. Each comes with something to change.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ========== TAB: HISTORY ========== -->
-  <div id="tab-history" style="display:none;">
-    <div class="kicker" style="margin-top:1rem;">Archive</div>
-    <h2 class="headline" style="margin-bottom:1.5rem;"><span id="archive-headline-text">Your Argument Record</span></h2>
+  <!-- ========== TAB: ARCHIVE ========== -->
+  <div class="tab" id="tab-history" hidden>
+    <div class="kicker tab-kicker">Archive</div>
+    <h2 class="headline">Your Argument Record</h2>
+    <p class="deck tab-deck">Your last 20 dispatches, kept in this browser only. Open one to read, print or export it again.</p>
     <div class="archive">
       <div class="archive-head">
-        <div class="archive-title">Session Record</div>
-        <button class="archive-clear" onclick="clearHist()">Clear archive</button>
+        <div class="archive-title">Past Dispatches</div>
+        <button type="button" class="archive-clear" onclick="clearHist()">Clear archive</button>
       </div>
-      <div id="hist-list">
-        <div style="padding:2rem;text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink4);letter-spacing:.06em;">NO ENTRIES IN THE ARCHIVE</div>
-      </div>
+      <div id="hist-list"></div>
     </div>
   </div>
 
 </main>
 
-
-<!-- ========== SETTINGS MODAL ========== -->
-<div id="settings-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,10,8,.7);align-items:center;justify-content:center;padding:1rem;">
-  <div role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" style="background:var(--paper);border:2px solid var(--rule-heavy);max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:0;">
-    <div style="background:var(--ink);color:var(--on-ink);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
-      <span id="settings-modal-title" style="font-family:var(--cond);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;"><span aria-hidden="true">⚙</span> API &amp; Model Settings</span>
-      <button onclick="closeSettings()" aria-label="Close settings" style="background:none;border:none;color:var(--on-ink);font-size:18px;cursor:pointer;line-height:1;"><span aria-hidden="true">×</span></button>
+<!-- ========== SETTINGS ========== -->
+<dialog class="settings" id="settings-modal" aria-labelledby="settings-title" closedby="any">
+  <form onsubmit="event.preventDefault();saveSettings()">
+    <div class="settings-head">
+      <h2 id="settings-title">Model Settings</h2>
+      <button type="button" class="settings-close" onclick="closeSettings()" aria-label="Close settings"><span aria-hidden="true">×</span></button>
     </div>
-    <div style="padding:16px;display:flex;flex-direction:column;gap:14px;">
-
-      <div style="background:var(--paper2);padding:14px;border:1px solid var(--rule);margin-bottom:12px;">
-        <div role="heading" aria-level="3" style="font-family:var(--cond);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Primary Model (Layers 0,2,5)</div>
-        
-        <div style="margin-top:10px;">
-          <label for="set-primary-provider" style="font-family:var(--cond);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);">Provider</label>
-          <select id="set-primary-provider" onchange="updateSettingsHints()" style="width:100%;margin-top:4px;font-size:12px;padding:6px 8px;border:1px solid var(--rule-heavy);background:var(--paper);font-family:var(--mono);">
-            <option value="local">Local (Ollama/LM Studio/vLLM)</option>
-            <option value="free">Free tier (OpenRouter :free models)</option>
-          </select>
+    <div class="settings-body">
+      <fieldset class="settings-group">
+        <legend>Primary model — Layers 0, 2, 5, score card, coach</legend>
+        <label class="cf-label" for="set-primary-provider">Provider</label>
+        <select id="set-primary-provider" onchange="updateSettingsHints()">
+          <option value="">Automatic</option>
+          <option value="local">Local (Ollama, LM Studio, vLLM)</option>
+          <option value="free">Free tier</option>
+        </select>
+        <div id="set-primary-local" hidden>
+          <label class="cf-label" for="set-primary-local-url">Model server address</label>
+          <input class="text-input" id="set-primary-local-url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <p class="notice">Ollama: http://localhost:11434 &nbsp;·&nbsp; LM Studio: http://localhost:1234</p>
+          <label class="cf-label" for="set-primary-model">Model name</label>
+          <input class="text-input" id="set-primary-model" autocomplete="off" autocapitalize="off" spellcheck="false">
         </div>
-
-        <div id="set-primary-local-wrap" style="display:none;margin-top:10px;">
-          <label for="set-primary-local-url" style="font-family:var(--cond);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);">Local / Self-Hosted Endpoint URL</label>
-          <input id="set-primary-local-url" type="text" placeholder="http://localhost:11434" style="width:100%;margin-top:4px;font-size:12px;padding:6px 8px;border:1px solid var(--rule-heavy);background:var(--paper);font-family:var(--mono);">
-          <div style="font-family:var(--mono);font-size:9px;color:var(--ink4);margin-top:3px;">Ollama default: http://localhost:11434 &nbsp;·&nbsp; LM Studio default: http://localhost:1234</div>
+        <p class="notice" id="set-primary-note"></p>
+      </fieldset>
+      <fieldset class="settings-group">
+        <legend>Secondary model — Layers 1, 4</legend>
+        <label class="cf-label" for="set-secondary-provider">Provider</label>
+        <select id="set-secondary-provider" onchange="updateSettingsHints()">
+          <option value="">Automatic</option>
+          <option value="local">Local (Ollama, LM Studio, vLLM)</option>
+          <option value="free">Free tier</option>
+        </select>
+        <div id="set-secondary-local" hidden>
+          <label class="cf-label" for="set-secondary-local-url">Model server address</label>
+          <input class="text-input" id="set-secondary-local-url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <p class="notice">Ollama: http://localhost:11434 &nbsp;·&nbsp; LM Studio: http://localhost:1234</p>
+          <label class="cf-label" for="set-secondary-model">Model name</label>
+          <input class="text-input" id="set-secondary-model" autocomplete="off" autocapitalize="off" spellcheck="false">
         </div>
-
-        <div id="set-primary-key-wrap" style="margin-top:10px;">
-          <label for="set-primary-key" style="font-family:var(--cond);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);">API Key</label>
-          <input id="set-primary-key" type="password" placeholder="sk-..." style="width:100%;margin-top:4px;font-size:12px;padding:6px 8px;border:1px solid var(--rule-heavy);background:var(--paper);font-family:var(--mono);">
-          <div style="font-family:var(--mono);font-size:9px;color:var(--ink4);margin-top:3px;">Free-tier models still need a key (openrouter.ai/keys) — a free account is enough, :free models aren't billed.</div>
-        </div>
-
-        <div id="set-primary-model-wrap" style="margin-top:10px;">
-          <label for="set-primary-model" style="font-family:var(--cond);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);">Model Name</label>
-          <input id="set-primary-model" type="text" list="free-model-suggestions" placeholder="Leave blank for default" style="width:100%;margin-top:4px;font-size:12px;padding:6px 8px;border:1px solid var(--rule-heavy);background:var(--paper);font-family:var(--mono);">
-        </div>
-        <div id="set-primary-free-note" style="display:none;margin-top:10px;font-family:var(--mono);font-size:9px;color:var(--ink4);">Free tier rotates across Groq, OpenRouter, NVIDIA, Mistral, and Gemini server-side — model choice isn't set here. Configure per-provider models via env vars (e.g. <code>GROQ_MODEL</code>) if needed.</div>
+        <p class="notice" id="set-secondary-note"></p>
+      </fieldset>
+      <div class="settings-group">
+        <strong class="cf-label">Good to know</strong>
+        <ul class="notice">
+          <li><strong>Local</strong> models run on your own machine or network: private, and no key needed. The server's default is <code>LOCAL_LLM_BASE_URL</code> in .env.</li>
+          <li><strong>Free tier</strong> models run in the cloud. The server moves on to the next provider when one is busy, so more keys mean fewer interruptions.</li>
+          <li><strong>Layer 3</strong> and the judges use the free tier whenever the server has a key for it, even if both groups above are local. That keeps the opposition independent, but it also means the debate so far leaves your network. Without a key they use the primary model.</li>
+          <li>API keys are never entered here. They stay in .env on the server.</li>
+        </ul>
       </div>
-
-      <div style="background:var(--paper2);padding:14px;border:1px solid var(--rule);margin-bottom:12px;">
-        <div role="heading" aria-level="3" style="font-family:var(--cond);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Secondary Model (Layers 1,4 — independent perspective)</div>
-        
-        <div style="margin-top:10px;">
-          <label for="set-secondary-provider" style="font-family:var(--cond);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);">Provider</label>
-          <select id="set-secondary-provider" onchange="updateSettingsHints()" style="width:100%;margin-top:4px;font-size:12px;padding:6px 8px;border:1px solid var(--rule-heavy);background:var(--paper);font-family:var(--mono);">
-            <option value="local">Local (Ollama/LM Studio/vLLM)</option>
-            <option value="free">Free tier (OpenRouter :free models)</option>
-          </select>
-        </div>
-
-        <div id="set-secondary-local-wrap" style="display:none;margin-top:10px;">
-          <label for="set-secondary-local-url" style="font-family:var(--cond);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);">Local / Self-Hosted Endpoint URL</label>
-          <input id="set-secondary-local-url" type="text" placeholder="http://localhost:11434" style="width:100%;margin-top:4px;font-size:12px;padding:6px 8px;border:1px solid var(--rule-heavy);background:var(--paper);font-family:var(--mono);">
-          <div style="font-family:var(--mono);font-size:9px;color:var(--ink4);margin-top:3px;">Ollama default: http://localhost:11434 &nbsp;·&nbsp; LM Studio default: http://localhost:1234</div>
-        </div>
-
-        <div id="set-secondary-key-wrap" style="margin-top:10px;">
-          <label for="set-secondary-key" style="font-family:var(--cond);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);">API Key</label>
-          <input id="set-secondary-key" type="password" placeholder="sk-..." style="width:100%;margin-top:4px;font-size:12px;padding:6px 8px;border:1px solid var(--rule-heavy);background:var(--paper);font-family:var(--mono);">
-          <div style="font-family:var(--mono);font-size:9px;color:var(--ink4);margin-top:3px;">Free-tier models still need a key (openrouter.ai/keys) — a free account is enough, :free models aren't billed.</div>
-        </div>
-
-        <div id="set-secondary-model-wrap" style="margin-top:10px;">
-          <label for="set-secondary-model" style="font-family:var(--cond);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);">Model Name</label>
-          <input id="set-secondary-model" type="text" list="free-model-suggestions" placeholder="Leave blank for default" style="width:100%;margin-top:4px;font-size:12px;padding:6px 8px;border:1px solid var(--rule-heavy);background:var(--paper);font-family:var(--mono);">
-          <div style="font-family:var(--mono);font-size:9px;color:var(--ink4);margin-top:3px;">Layer 1 (Context) &amp; Layer 4 (Self-Critique) use the secondary model. Layer 3 (Counter-Argument) is a third lane on its own — always the free tier, so all three groups are answered by different models.</div>
-        </div>
-        <div id="set-secondary-free-note" style="display:none;margin-top:10px;font-family:var(--mono);font-size:9px;color:var(--ink4);">Free tier rotates across Groq, OpenRouter, NVIDIA, Mistral, and Gemini server-side — model choice isn't set here.</div>
-      </div>
-
-      <datalist id="free-model-suggestions">
-        <option value="nvidia/nemotron-3-ultra-550b-a55b:free">
-        <option value="nvidia/nemotron-3-super-120b-a12b:free">
-        <option value="z-ai/glm-5.2:free">
-        <option value="minimax/minimax-m3:free">
-        <option value="minimax/minimax-m2.7:free">
-        <option value="google/gemma-4-31b-it:free">
-        <option value="google/gemma-4-26b-a4b-it:free">
-        <option value="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free">
-        <option value="cohere/north-mini-code:free">
-        <option value="liquid/lfm-2.5-2.6b:free">
-      </datalist>
-
-      <div style="background:var(--paper2);border:1px solid var(--rule);padding:10px;font-family:var(--mono);font-size:9px;color:var(--ink3);line-height:1.7;">
-        <strong>Provider notes:</strong><br>
-        • <strong>Local</strong>: Ollama, LM Studio, or vLLM on your machine/LAN (set via <code>LOCAL_LLM_BASE_URL</code> in .env, or the URL field above) — no key, no cloud, fully private. Only reachable when running the app locally; on a cloud deploy (e.g. Vercel), point this at a publicly reachable endpoint instead.<br>
-        • <strong>Free tier</strong>: rotates server-side across Groq, OpenRouter, NVIDIA, Mistral, and Gemini — tries each in order, falls through on rate limit or missing key. Keys are server env vars (<code>GROQ_API_KEY</code>, <code>OPENROUTER_API_KEY</code>, <code>GEMINI_API_KEY</code>, <code>MISTRAL_API_KEY</code>, <code>NVIDIA_API_KEY</code>), not entered here — set at least one, more gives more headroom against rate limits. On localhost/LAN, Primary defaults to Local; anywhere else (e.g. Vercel), it defaults to Free tier automatically.<br>
-        • <strong>Layer 3</strong> always uses its own free-tier lane, regardless of your Primary/Secondary choice above — a third distinct model for the counter-argument step.<br>
-        <span style="display:inline-block;margin-top:6px;color:var(--ink4);">Keys are stored safely in your browser (localStorage).</span>
-      </div>
-
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button onclick="closeSettings()" style="padding:8px 16px;background:var(--paper2);border:1px solid var(--rule-heavy);cursor:pointer;font-family:var(--cond);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">Cancel</button>
-        <button onclick="saveSettings()" style="padding:8px 20px;background:var(--ink);color:var(--on-ink);border:none;cursor:pointer;font-family:var(--cond);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;">Save Settings</button>
+      <div class="settings-actions">
+        <button type="button" class="export-btn" onclick="closeSettings()">Cancel</button>
+        <button type="submit" class="custom-btn">Save Settings</button>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- ========== REFERENCE DOCUMENT PANEL (added to reason tab area) ========== -->
-<div id="ref-doc-panel" style="display:none;"><!-- rendered by JS into page --></div>
+  </form>
+</dialog>
 
 <!-- The "not a fatwa" disclaimer. PRODUCT.md makes it binding, so it is set
-     in readable ink (13.2:1), not the 3.28:1 grey it used to be styled down to. -->
-<footer style="max-width:1200px;margin:2rem auto 1rem;padding:0 1rem;text-align:center;font-size:12px;line-height:1.7;color:var(--ink2);border-top:1px solid var(--rule-heavy);padding-top:.75rem;">
+     in readable ink (13.2:1), not the 3.28:1 grey it used to be styled down to.
+     The exports print it too. -->
+<footer class="disclaimer" id="disclaimer">
   AI-Sanad is an AI reasoning exercise for study and reflection. It is <strong>not</strong> a mufti and its output is <strong>not</strong> a fatwa or religious ruling.
   AI models can misquote or misattribute sources — verify every Quran and Hadith citation with qualified scholars before relying on it.
 </footer>

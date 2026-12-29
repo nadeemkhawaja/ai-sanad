@@ -1,121 +1,109 @@
-# ArgueMind — Pipeline Flowchart
+# AI-Sanad — Pipeline Flowchart
 
 ## System Overview
 
-ArgueMind runs a sequential 7-node reasoning pipeline. Each node receives all prior outputs as context (true chain-of-thought). Telemetry is captured at every node.
+AI-Sanad runs its layers one after another. Each layer gets the full text of the layers it builds on,
+and all of them get the same evidence. Telemetry is captured at every model call. The Flowchart tab in
+the app shows the same diagram.
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                    USER INPUT                        │
-│         Topic · Position · Persona · Depth          │
+│                    YOUR QUESTION                    │
+│     Topic · Position · Persona · Tone · Depth       │
 └──────────────────────┬──────────────────────────────┘
-                       │
                        ▼
 ┌─────────────────────────────────────────────────────┐
-│         LAYER 0 — FALLACY SCAN          [TELEMETRY] │
-│  SCIPAB: S — Situation detection                      │
-│  Detect logical fallacies in topic framing          │
-│  Output: JSON {fallacies:[...]}                     │
+│  LAYER 0 — FALLACY SCAN (optional)      [TELEMETRY] │
+│  SCIPAB: S — Situation                    Primary   │
+│  Flaws in how the question is framed                │
 └──────────────────────┬──────────────────────────────┘
-                       │
                        ▼
 ┌─────────────────────────────────────────────────────┐
-│         LAYER 1 — CONTEXT ANALYSIS      [TELEMETRY] │
-│  SCIPAB: S — Situation mapping                        │
-│  Objective landscape. 4-5 key factors.              │
-│  No position taken.                                 │
+│  EVIDENCE SEARCH                      no model used │
+│  Up to 8 verses and hadith from the library, plus   │
+│  matching passages from the reader's documents      │
 └──────────────────────┬──────────────────────────────┘
-                       │ ← L1 injected into L2
+                       │  the same evidence goes to Layers 1-5
                        ▼
 ┌─────────────────────────────────────────────────────┐
-│         LAYER 2 — ARGUMENT BUILDER      [TELEMETRY] │
-│  SCIPAB: C — Complication                               │
-│  3 evidence-backed arguments                        │
-│  Claim + Evidence + Example per argument            │
+│  LAYER 1 — CONTEXT ANALYSIS             [TELEMETRY] │
+│  SCIPAB: S — Situation                    Secondary │
+│  4-5 key factors, hidden assumptions, no side taken │
 └──────────────────────┬──────────────────────────────┘
-                       │
-              ┌────────┴────────┐
-              │  OPTIONAL PATH  │
-              ▼                 │
-┌─────────────────────┐         │
-│  SOCRATIC DRILLING  │         │
-│  Loffi asks 2       │         │
-│  probing questions  │         │
-│  User answers →     │         │
-│  injected into L3   │         │
-└──────────┬──────────┘         │
-           └────────┬───────────┘
-                    │ ← L1 + L2 + optional Socratic answers injected
-                    ▼
-┌─────────────────────────────────────────────────────┐
-│        LAYER 3 — COUNTER-ARGUMENT        [TELEMETRY]│
-│  SCIPAB: I — Implementation                         │
-│  3 compelling counter-arguments                     │
-│  Each directly addresses an L2 claim               │
-└──────────────────────┬──────────────────────────────┘
-                       │ ← L2 + L3 injected
+                       │  + L1
                        ▼
 ┌─────────────────────────────────────────────────────┐
-│         LAYER 4 — SELF-CRITIQUE         [TELEMETRY] │
-│  SCIPAB: P — Position                                  │
-│  3-4 honest weaknesses in L2 arguments             │
-│  Improvement suggestion per weakness                │
+│  LAYER 2 — ARGUMENT BUILDER             [TELEMETRY] │
+│  SCIPAB: C — Complication                 Primary   │
+│  3 arguments: claim, evidence, example              │
 └──────────────────────┬──────────────────────────────┘
-                       │ ← L1 + L2 + L3 + L4 all injected
+                       ├─────────────┐
+                       │             ▼
+                       │  ┌──────────────────────────┐
+                       │  │ SOCRATIC DRILL (optional)│
+                       │  │ 2 questions, the reader  │
+                       │  │ answers        Primary   │
+                       │  └──────────┬───────────────┘
+                       │◄────────────┘
+                       │  + L1, L2, the reader's answers
                        ▼
 ┌─────────────────────────────────────────────────────┐
-│     LAYER 5 — FINAL STRATEGY & VERDICT  [TELEMETRY] │
-│  SCIPAB: A — Action + B — Benefit                   │
-│  Synthesis of all layers                            │
-│  Conditions for each side winning                   │
-│  FINAL VERDICT from Loffi                          │
-└───────────────┬──────────────────┬──────────────────┘
-                │                  │
-                ▼                  ▼
-┌──────────────────┐  ┌────────────────────────────────┐
-│   SCORE CARD     │  │     COACHING FEEDBACK          │
-│  SCIPAB: Benefit │  │  SCIPAB: Benefit               │
-│  4 metrics 0-100 │  │  Strengths · Weaknesses        │
-│  Overall score   │  │  Style profile · Exercise      │
-└──────────────────┘  └────────────────────────────────┘
-                │                  │
-                └─────────┬────────┘
-                           ▼
-┌─────────────────────────────────────────────────────┐
-│      TELEMETRY OPTIMIZATION ALERT        (Req. 5)   │
-│  Analyse efficiency ratio + latency                 │
-│  Fire named recommendation if threshold breached    │
-│  eff < 0.6 → recommend deeper depth                 │
-│  tokens > 8000 → recommend concise mode             │
-│  latency > 60s → flag slow pipeline                 │
+│  LAYER 3 — COUNTER-ARGUMENT             [TELEMETRY] │
+│  SCIPAB: I — Implication                  Tertiary  │
+│  3 compelling counter-arguments, no strawmen        │
 └──────────────────────┬──────────────────────────────┘
-                       │
+                       │  + L2, L3
                        ▼
 ┌─────────────────────────────────────────────────────┐
-│                   EXPORT                            │
-│      Markdown · Plain Text · JSON · Share Link      │
+│  LAYER 4 — SELF-CRITIQUE                [TELEMETRY] │
+│  SCIPAB: P — Position                     Secondary │
+│  3-4 honest weaknesses, each with an improvement    │
+└──────────────────────┬──────────────────────────────┘
+                       │  + L1, L2, L3, L4
+                       ▼
+┌─────────────────────────────────────────────────────┐
+│  LAYER 5 — FINAL STRATEGY & VERDICT     [TELEMETRY] │
+│  SCIPAB: A — Action + B — Benefit         Primary   │
+│  When each side wins, then FINAL VERDICT            │
+└──────────────┬────────────────────┬─────────────────┘
+               ▼                    ▼
+┌─────────────────────────┐ ┌─────────────────────────┐
+│  SCORE CARD             │ │  COACHING NOTES         │
+│  4 scores and an        │ │  Strength · Weakness ·  │
+│  overall score, 0-100   │ │  Quick win, ≤ 50 words  │
+│  Primary                │ │  Primary                │
+└──────────────┬──────────┘ └───────┬─────────────────┘
+               └─────────┬──────────┘
+                         ▼
+┌─────────────────────────────────────────────────────┐
+│  TELEMETRY INSIGHTS          Req. 5 · no model used │
+│  Failed or cut-off layers, one model in two groups, │
+│  slow runs, heavy layers, low efficiency            │
+└──────────────────────┬──────────────────────────────┘
+                       ▼
+┌─────────────────────────────────────────────────────┐
+│  ARCHIVE & EXPORT                                   │
+│  PDF · Markdown · Text · JSON · Copy · Share link   │
 └─────────────────────────────────────────────────────┘
 ```
 
-## Telemetry Captured at Every Layer
-
-| Metric | Description |
-|--------|-------------|
-| input_tokens | Tokens sent to Claude |
-| output_tokens | Tokens received |
-| latency_s | API call duration in seconds |
-| efficiency | output ÷ input ratio |
-
-Displayed per-layer in each article card footer, and aggregated in the 5-cell telemetry bar above the pipeline.
-
-## Context Chain Diagram
+## Context Chain
 
 ```
-L1 output ──────────────────────────────────────────► L2 prompt
-L1 output + L2 output ──────────────────────────────► L3 prompt
-            L2 output + L3 output ──────────────────► L4 prompt
-L1 + L2 + L3 + L4 outputs ──────────────────────────► L5 prompt
-L2 + L3 + L4 + L5 excerpts ─────────────────────────► Score + Coach
+evidence ───────────────────────────► L1, L2, L3, L4, L5
+L1 ─────────────────────────────────► L2
+L1 + L2 + Socratic answers ─────────► L3
+L2 + L3 ────────────────────────────► L4
+L1 + L2 + L3 + L4 ──────────────────► L5
+excerpts of L1, L2, L3, L5 ─────────► score card
+excerpts of L2, L3, L4 ─────────────► coaching notes
 ```
 
-Each arrow represents full-text injection, not summaries. This guarantees genuine chain-of-thought where every layer truly builds on what came before.
+Layers receive full text, not summaries. That is what makes it a chain of reasoning: Layer 3 answers
+the arguments that Layer 2 really made. A layer that failed is left out of the chain. Nothing is put
+in its place.
+
+## Which model answers
+
+Primary, secondary and tertiary are three independent model groups. See the Models section of the
+[README](../README.md). The metrics are described in [TELEMETRY.md](TELEMETRY.md).

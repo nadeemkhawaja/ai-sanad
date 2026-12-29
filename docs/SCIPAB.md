@@ -1,92 +1,109 @@
-# ArgueMind — SCIPAB Framework
+# AI-Sanad — SCIPAB Framework
 
 ## What is SCIPAB?
 
 SCIPAB is a structured reasoning framework for building and evaluating arguments. It stands for:
 
-| Letter | Stage | Question it answers |
-|--------|-------|---------------------|
-| **S** | Situation | What is the real issue at stake? |
-| **C** | Complication | What is the strongest proposed answer? |
-| **I** | Implementation | How does the solution hold up in practice? |
-| **P** | Position | What are the honest weaknesses? |
-| **A** | Action | What should be done, and why? |
-| **B** | Benefit | What is the measurable improvement? |
+| Letter | Stage | Question it answers here | Layer |
+|--------|-------|--------------------------|-------|
+| **S** | Situation | What is really being asked, and what is disputed? | 0 and 1 |
+| **C** | Complication | What is the strongest case for this position? | 2 |
+| **I** | Implication | How does that case hold up against real opposition? | 3 |
+| **P** | Position | Where is it honestly weak? | 4 |
+| **A** | Action | When does each side win? | 5 |
+| **B** | Benefit | What has the reasoner gained? | 5, score card, coaching |
 
-## How ArgueMind Maps SCIPAB to Layers
+Every layer card shows its SCIPAB stage, so readers see the structure while it is being built.
+
+## How AI-Sanad Maps SCIPAB to Layers
 
 ### S — Situation (Layers 0 and 1)
 
-**Layer 0 — Fallacy Scan**
-Before any argument is built, Loffi scans the topic framing for logical fallacies. This is the first stage of Situation definition — ensuring the question itself is not poorly framed.
+**Layer 0 — Fallacy Scan** (optional, on by default)
+Before any argument is built, AI Scholar scans the framing of the question for logical fallacies.
+If it finds a false dichotomy, a loaded question or a hasty generalisation, readers see an alert
+with a better framing. The run goes on with the question as it was asked.
 
-If the topic contains a false dichotomy, loaded question, or hasty generalisation, users see an alert with a suggested reframe before they proceed.
+**Evidence search**
+The question and all its positions are looked up in the Quran and hadith library, and in the
+reader's own documents. Every layer after this gets the same passages, for both sides.
 
 **Layer 1 — Context Analysis**
-Loffi maps the full debate landscape without taking a position. She identifies 4-5 key factors, surfaces hidden assumptions, and establishes the neutral ground on which both sides can argue. This is pure Situation mapping — objective, unbiased, factual.
+Maps the debate without taking a position: 4-5 key factors, hidden assumptions, and the neutral
+ground on which both sides can argue.
 
 ---
 
 ### C — Complication (Layer 2)
 
 **Layer 2 — Argument Builder**
-Loffi builds the strongest possible case for the user's chosen position. Each of the 3 arguments has a clear claim, specific evidence, and a concrete example.
-
-This is the Complication stage — proposing the best available answer to the problem defined in Layer 1. The arguments receive the full Layer 1 context so they are grounded in the actual debate landscape, not constructed in isolation.
+Builds the strongest case for the reader's chosen position: three arguments, each with a claim,
+evidence and an example. It has the full text of Layer 1, so the arguments are about the actual
+debate rather than the label of the topic.
 
 ---
 
-### I — Implementation (Layer 3)
+### I — Implication (Layer 3)
 
 **Layer 3 — Counter-Argument**
-The solution is tested against real opposition. Loffi generates 3 compelling counter-arguments — one for each Layer 2 argument — that directly challenge the solution's assumptions.
+Tests that case against the opposition at its strongest: three counter-arguments, no strawmen. It
+has the full text of Layers 1 and 2, and it runs on a different model group from Layer 2, so the
+model is not attacking its own work.
 
-This is Implementation stress-testing. In practice, any solution faces opposition. Layer 3 simulates that opposition at its strongest, forcing the arguments to be refined or defended.
-
-Optional Socratic drilling between L2 and L3 adds a user-interactive stress test: Loffi asks 2 probing questions that expose hidden assumptions before generating the counters.
+**Socratic Drill** (optional, off by default)
+Between Layers 2 and 3, AI Scholar can ask the reader two questions that expose hidden assumptions.
+The answers go to Layer 3 as part of the position it has to counter.
 
 ---
 
 ### P — Position (Layer 4)
 
 **Layer 4 — Self-Critique**
-With the counter-arguments in hand, Loffi honestly audits the weaknesses in the Layer 2 arguments. She acknowledges what Layer 3 got right and suggests specific improvements.
-
-This is the Position stage — validating that the solution can withstand scrutiny. A strong argument must be able to acknowledge its limits. This layer is the intellectual honesty checkpoint.
+Audits the Layer 2 arguments with the counter-arguments in hand: 3-4 honest weaknesses, each with a
+way to improve. This is the intellectual honesty checkpoint. A strong argument can name its limits.
 
 ---
 
-### A — Action (Layer 5 — first half)
+### A — Action (Layer 5, first half)
 
 **Layer 5 — Final Strategy**
-Loffi synthesises all four prior layers into a strategic action plan. She states the conditions under which each side wins, and identifies the strongest possible version of the user's position given all the information gathered.
-
-This is Action — not just what to argue, but how to argue it most effectively given everything that has been learned in the pipeline.
+Synthesises all four earlier layers and states the conditions under which each side wins. It draws on
+every source at once, gives heavy weight to Sahih Muslim among the hadith, and treats the Quran as the
+final authority: no cited hadith may contradict it.
 
 ---
 
-### B — Benefit (Layer 5 — second half + Score + Coach)
+### B — Benefit (Layer 5, second half, then score and coaching)
 
 **Layer 5 — Verdict**
-Loffi delivers her FINAL VERDICT — a definitive ruling that the user and audience can act on. This is the Benefit realised from the full reasoning process.
+Ends with a bold FINAL VERDICT. This is the conclusion of a reasoning exercise, not a religious ruling.
 
 **Score Card**
-Four metrics (0-100): Argument Strength, Evidence Quality, Logical Coherence, Persuasiveness. The score is the measurable Benefit — how much better is this position than when the debate started?
+Four scores from 0 to 100 (Argument Strength, Evidence Quality, Logical Coherence, Persuasiveness), an
+overall score, and one tip.
 
-**Coaching Feedback**
-Loffi provides personalised coaching: strengths, weaknesses, style profile, exercise, and one Quick Win. The coaching is the long-term Benefit — the user becomes a better debater through the process.
+**Coaching Notes**
+Three sentences, 50 words at most: Key Strength, Biggest Weakness, Quick Win.
 
 ---
+
+## When a layer fails
+
+A layer that gets no answer is printed as FAILED, with the reason. Its text is not replaced by a
+guess, and the layers after it are written without it. Layer 4 is skipped when there are no Layer 2
+arguments to critique, and Layer 5 when no earlier layer answered.
 
 ## Why SCIPAB?
 
-The framework ensures no reasoning shortcuts. A pipeline that jumps from claim to verdict without testing, critique, or proof produces convincing-sounding but brittle arguments. SCIPAB forces every argument to pass through:
+The framework leaves no room for reasoning shortcuts. A pipeline that jumps from claim to verdict
+without testing or critique produces convincing-sounding but brittle arguments. SCIPAB makes every
+argument pass through:
 
 1. Honest problem definition (are we even arguing the right thing?)
 2. Best-case construction (what is the strongest version of this position?)
-3. Real-world stress testing (how does it hold up under opposition?)
+3. Stress testing (how does it hold up under opposition?)
 4. Honest weakness acknowledgement (where is it actually vulnerable?)
-5. Informed action (what should we do knowing all of this?)
-6. Measurable benefit (how do we know it worked?)
+5. Informed action (when does each side win, knowing all of this?)
+6. Benefit (what did the reasoner learn?)
 
 This is the structure that separates rhetoric from reasoning.

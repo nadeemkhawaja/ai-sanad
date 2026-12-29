@@ -11,7 +11,8 @@ if [ ! -f "$PID_FILE" ]; then
 fi
 
 PID="$(cat "$PID_FILE")"
-if kill -0 "$PID" 2>/dev/null; then
+# After a reboot the number in the file may belong to some other program.
+if ps -p "$PID" -o command= 2>/dev/null | grep -q 'server/index.js'; then
   kill "$PID"
   echo "🛑 Stopped AI-Sanad (PID $PID)."
 else
